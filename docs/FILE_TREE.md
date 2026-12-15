@@ -1,38 +1,44 @@
 # File tree
 
-Planned structure. Update this file whenever files are added, moved or removed.
+Update this file whenever files are added, moved or removed. Status: chunk A of Phase 2 built (16 Dec 2026).
 
 ```
 genrole-plus/
 ├── .gitignore                 ignores node_modules, dist, docs/private/
-├── README.md                  project overview, how to run, live link
-├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js         design tokens (colours, sizes)
+├── .oxlintrc.json             lint settings (npm run lint)
+├── README.md                  overview, build status, how to run
+├── index.html                 page shell, title, description
+├── package.json / package-lock.json
+├── vite.config.js             Vite + React + Tailwind v4 plugin
+├── vercel.json                sends every path to index.html (deep links on Vercel)
 ├── public/
-│   └── images/                photos for the "Real photo" visual style
+│   └── favicon.svg            GenRole+ logo mark
 ├── src/
-│   ├── main.jsx               app entry
-│   ├── App.jsx                routes
-│   ├── data/                  mock students, skills, scenes, scripts
-│   ├── state/                 app context + localStorage persistence
+│   ├── main.jsx               entry: styles, AppStateProvider, ToastProvider, App
+│   ├── App.jsx                routes (createBrowserRouter); teacher screens inside TeacherLayout
+│   ├── index.css              Tailwind import, Dusty blue theme tokens, focus ring, reduced motion
+│   ├── data/
+│   │   ├── comfortOptions.js  Comfort Profile options, calm preset, speech text sizes, summary chips
+│   │   └── students.js        demo students (Ahmed = persona) and past role plays
+│   ├── state/
+│   │   ├── contexts.js        React context objects
+│   │   ├── AppStateContext.jsx provider: reducer + localStorage saving + actions
+│   │   ├── appReducer.js      all data changes (update comfort profile, add student, reset)
+│   │   ├── storage.js         load / save / clear in localStorage
+│   │   ├── useAppState.js     useAppState(), useStudent(id)
+│   │   ├── ToastContext.jsx   provider for confirmation messages (aria-live)
+│   │   └── useToast.js        useToast()
 │   ├── components/
-│   │   ├── common/            buttons, cards, toggles, step bar, page layout
-│   │   ├── teacher/           student card, comfort profile form, skill card, scene card, report timeline
-│   │   └── child/             comfort bar, break overlay, turn cue, hint cards, feeling faces, scene art
+│   │   ├── common/            Button, Card, Chip, InitialsAvatar, ModalDialog, PageHeader,
+│   │   │                      SearchInput, SegmentedControl (radio group), TextField, Toast
+│   │   ├── layout/            TeacherLayout (skip link, nav, footer with reset), TopNavigation
+│   │   └── teacher/           StudentCard, AddStudentDialog, StudentProfileSummary,
+│   │                          ComfortProfileForm, ComfortPreview
 │   └── pages/
-│       ├── teacher/           student list, student profile, wizard steps, reports
-│       ├── child/             mode picker, role play, check-in, reward
-│       └── compare/           before vs after page
-└── docs/
-    ├── README.md and public docs
-    ├── figures/
-    │   ├── README.md          index of figures + Figma import steps
-    │   ├── wireframes/        W01-W15 (.svg for Figma, .png for the report)
-    │   ├── diagrams/          D01 navigation map, D02-D04 task flows
-    │   └── _source/           Python scripts that generate the SVGs
+│       ├── teacher/           StudentListPage (W01), StudentProfilePage (W02)
+│       └── shared/            NotFoundPage, ComingSoonPage (placeholder for chunks B-D)
+└── docs/                      project documentation (see docs/README.md)
     └── private/               separate private repo (GenRole_Docs), ignored here
 ```
 
-The app has not been scaffolded yet (Phase 2).
+Planned for later chunks: `src/pages/teacher/` wizard steps and reports, `src/pages/child/` session screens, `src/components/child/` (Comfort Bar, break overlay, scene art), `src/pages/compare/`.

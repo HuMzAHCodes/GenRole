@@ -139,7 +139,43 @@ Organised by phase. Each decision lists the options considered (always including
 
 ## Phase 2 · Interactive prototype
 
-(Add decisions here as they are made.)
+### D2.1 Colour theme
+- **Chosen (by the group):** "Dusty blue": primary #3E5C76 on a #F4F6F9 page, white surfaces, dark slate text #1E2833, one soft peach accent #E9AE88 for the "Your turn" cue. Full token table in `DESIGN_SPEC.md`.
+- **Options considered:**
+  - Calm teal (primary #2F6F6B, amber accent). Not chosen: also suitable; the group preferred blue.
+  - Soft sage (primary #4F6F52, terracotta accent). Not chosen: very gentle but lower separation between buttons and page.
+  - Warm neutral (charcoal #4A4540, lavender accent). Not chosen: lowest stimulation but close to greyscale, so selected states are harder to tell apart.
+  - A bright, saturated "child app" palette (common in commercial children's apps). Rejected: conflicts with the UK Home Office autism guidance ("use simple colours", avoid bright contrasting colours) adopted in Milestone 1.
+- **Why dusty blue:** muted and low in saturation, feels familiar and school-like, and every text pair passes WCAG AA with room to spare (lowest text pair 6.47:1; control borders 3.2:1 for non-text contrast).
+
+### D2.2 Tailwind CSS version and where tokens live
+- **Chosen:** Tailwind CSS v4 with its Vite plugin; theme tokens declared once in `src/index.css` under `@theme` (for example `bg-primary`, `text-ink-muted`, `border-control-border`).
+- **Options considered:** Tailwind v3 with `tailwind.config.js` (older setup the plan first assumed; rejected because v4 is the current release and needs no extra config file); plain CSS variables without Tailwind (rejected, see D0.6).
+
+### D2.3 Router type
+- **Chosen:** React Router 7 data router (`createBrowserRouter`).
+- **Options considered:** `<BrowserRouter>` (simpler, industry-common). Rejected: it cannot block navigation, and the Comfort Profile needs a "Leave without saving?" warning (`useBlocker`), which only works with a data router.
+
+### D2.4 Pictures of children
+- **Chosen:** a circle with the child's first letter (`InitialsAvatar`) instead of photos.
+- **Options considered:** stock photos of children (rejected: real children's faces in a public demo raise privacy concerns and are not needed for the tasks); generic silhouette icons (rejected: all cards look identical, weaker recognition than a letter).
+- **Change from wireframe W01/W02:** the wireframes showed a photo placeholder; replaced for the privacy reason above.
+
+### D2.5 Comfort Profile editing model
+- **Chosen:** edits are a draft until Save. The page shows "You have unsaved changes", Cancel becomes "Discard changes", and leaving the page asks "Leave without saving?" with "Save and leave" / "Leave without saving". A live preview shows the speech text size, sound and motion before saving.
+- **Options considered:** save instantly on every tap (common in mobile settings screens). Rejected: Milestone 1 promised Save plus a "saved" confirmation (task T1 success criterion) and easy reversal; instant saving would also change a child's live settings while the teacher is still deciding.
+- **Small changes made during the build:** option buttons switch state instantly instead of fading (calmer, and no half-selected look); the preview panel no longer stretches to the full column height.
+
+### D2.6 Adding a student
+- **Chosen:** an "Add student" dialog (first name, age, goal) with inline validation; new students start with the calm preset.
+- **Reason:** not listed in the Milestone 1 features, but the "+ Add student" control appears in wireframe W01 and an empty list would block every task. Kept minimal (no editing or deleting) because student management is outside the research gap.
+
+### D2.7 Icons
+- **Chosen:** lucide-react (open-source icon set, MIT licence). Every icon is decorative (`aria-hidden`) and sits next to a text label (UR6).
+- **Options considered:** hand-drawn SVG icons (rejected: slower, inconsistent); emoji (rejected: render differently per device and are often read aloud oddly by screen readers).
+
+### D2.8 Touch target check
+- An automated check (Playwright) measured every visible button, link and input on W01 and W02. Three were under 44 px tall (student-name links, the logo link, the breadcrumb link). The name links were removed (the "Open profile" button does the same job) and the other two were enlarged to 44 px. Only the hidden "Skip to main content" link remains small, which is expected until it receives keyboard focus.
 
 ---
 

@@ -31,6 +31,11 @@ Low-fidelity design artefacts for Milestone 2, Task 1. Every figure exists as an
 | D03 | `D03_flow_T2_create_roleplay` | Interaction flow for task T2 |
 | D04 | `D04_flow_T3_session_report` | Interaction flow for task T3 |
 
+## Figma file
+
+All wireframes and diagrams are in the Figma file "GenRole+ Wireframes":
+https://www.figma.com/design/8WY25tRPK7HyWzfmgM2R5i/GenRole--Wireframes?node-id=0-1&p=f&t=tc0AbZB3j1cHHuhe-0
+
 ## Importing into Figma
 
 Dragging a file can bring it in as a flat image (this happened once when the PNG was dragged by mistake). The reliable way:

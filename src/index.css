@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for the "Dusty blue" theme (see docs/DESIGN_SPEC.md and DECISIONS.md D2.1).
+  Every text pair was checked for WCAG AA contrast; control borders meet the 3:1 non-text rule.
+*/
+@theme {
+  --color-primary: #3e5c76;
+  --color-primary-hover: #2f4a62;
+  --color-primary-soft: #e4ebf2;
+  --color-primary-soft-ink: #263b4d;
+  --color-page: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-ink: #1e2833;
+  --color-ink-muted: #4a5866;
+  --color-control-border: #7f92a5;
+  --color-divider: #d5dde5;
+  --color-turn: #e9ae88;
+  --color-turn-ink: #4d2a14;
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Visible focus ring on every interactive element (keyboard users, DESIGN_SPEC focus rule). */
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Respect the operating system's reduced-motion setting everywhere (WCAG 2.3.3, calm defaults). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soft fade used by toasts and the reward picture; never flashes. */
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.soft-fade-in {
+  animation: soft-fade-in 240ms ease-out both;
+}

@@ -60,29 +60,44 @@ Low-fidelity wireframes W01-W15 and diagrams D01-D04 are in `docs/figures/` (ind
 | 14 | Report list + session report | Timeline of events per scene, check-in result, "Update Comfort Profile" | FR5 |
 | 15 | Before vs After | Paper screenshot vs new screen per problem U1-U10 | Comparison item |
 
-## Design tokens (initial)
+## Design tokens: "Dusty blue" theme (chosen 16 Dec 2026)
 
-- **Colours:** muted, low saturation. Primary deep teal; neutral warm greys; soft background; one accent for "Your turn". Never rely on colour alone (icons + text labels).
-- **Contrast:** all text at least 4.5:1 against its background (check with a contrast checker).
-- **Type:** system sans-serif. Teacher UI base 16 px; child speech text at least 20 px (24 px for "large" text size).
-- **Targets:** teacher controls at least 44 px tall; child controls at least 44 x 44 px; Pause and "I need a break" at least 64 x 64 px.
-- **Motion:** none by default (calm preset); respect `prefers-reduced-motion`; no flashing.
-- **Sound:** off by default (calm preset); never plays until a person turns it on.
-- **Focus:** visible focus ring on every interactive element.
+| Token | Hex | Use | Contrast checked |
+|---|---|---|---|
+| `primary` | #3E5C76 | Main buttons, selected states, links, "I need a break" | white text 7.01:1; as text on page 6.47:1 |
+| `primary-hover` | #2F4A62 | Hover / pressed primary | white text 9.22:1 |
+| `primary-soft` | #E4EBF2 | Selected card background, info panels | text #263B4D on it 9.62:1 |
+| `page` | #F4F6F9 | App background | |
+| `surface` | #FFFFFF | Cards, panels, inputs | |
+| `text` | #1E2833 | Body and headings | 13.79:1 on page, 14.93:1 on surface |
+| `text-muted` | #4A5866 | Hints, captions, secondary text | 6.74:1 on page, 7.29:1 on surface |
+| `control-border` | #7F92A5 | Borders of buttons, inputs, cards that must be seen | 3.20:1 on white (meets WCAG 1.4.11 non-text 3:1) |
+| `divider` | #D5DDE5 | Decorative lines only | not relied on |
+| `turn-accent` | #E9AE88 | "Your turn" cue only (the one warm accent) | text #4D2A14 on it 6.56:1 |
+| `turn-accent-text` | #4D2A14 | Text on the accent | |
+
+Rules:
+- One warm accent only, kept for the "Your turn" cue so it stands out without bright colour.
+- Colour is never the only signal: every state also has a text label or icon (UR6).
+- Type: system sans-serif. Teacher UI base 16 px; child speech text at least 20 px (24 px for Large, 28 px for Extra large).
+- Targets: teacher controls at least 44 px tall; child controls at least 44 x 44 px; Pause and "I need a break" at least 64 x 64 px.
+- Motion: none by default (calm preset); respect `prefers-reduced-motion`; no flashing.
+- Sound: off by default; never plays until a person turns it on.
+- Focus: visible 3 px `primary` focus ring with a white gap on every interactive element.
 
 ## Requirement traceability (fill in file names during Phase 2)
 
 | Requirement | Screen(s) | Component file(s) |
 |---|---|---|
-| FR1 | 2 | |
+| FR1 | 2 | `pages/teacher/StudentProfilePage.jsx`, `components/teacher/ComfortProfileForm.jsx`, `ComfortPreview.jsx`, `data/comfortOptions.js` |
 | FR2 | 9, 10 | |
 | FR3 | 11 | |
 | FR4 | 9, 12 | |
 | FR5 | 14 | |
-| FR6 | 1 | |
+| FR6 | 1 | `pages/teacher/StudentListPage.jsx`, `components/teacher/StudentCard.jsx` |
 | FR7 | 3 | |
 | FR8 | 6 | |
 | FR9 | 3-5 | |
 | FR10 | 9, 10 | |
 | UR1-UR3 | 9-11 | |
-| UR6 | all | |
+| UR6 | all | plain labels everywhere; `SegmentedControl` (text options), icons always beside text |

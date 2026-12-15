@@ -14,13 +14,13 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [x] Interaction flow diagrams for T1, T2, T3 (D02-D04)
 - [x] Low-fidelity greyscale wireframes W01-W15 (SVG + PNG in `docs/figures/wireframes/`)
 - [x] Justification of the prototyping technique (`DECISIONS.md` D1.1)
-- [ ] User pastes all SVGs into one Figma file ("GenRole+ Wireframes") and saves the share link in `private/RESUME_HERE.md`
+- [x] All SVGs pasted into the Figma file "GenRole+ Wireframes" (link in `private/RESUME_HERE.md` and `figures/README.md`)
 
 ## Phase 2: Interactive prototype v1 (Task 2)
-- [ ] Scaffold Vite + React + Tailwind project; design tokens; shared state with localStorage
+- [x] Scaffold Vite + React + Tailwind project; design tokens; shared state with localStorage (chunk A)
 - [ ] Mock data: students, skills, generated scenes, scripts
 - [ ] Scene art: own SVG illustrations (cartoon and sketch versions) + free-licence photos for "Real photo"
-- [ ] Teacher screens: student list, Comfort Profile, 4-step wizard (skills, scenes, generating, script editor), approved screen, session report
+- [~] Teacher screens: student list and Comfort Profile done (chunk A); 4-step wizard and approved screen (chunk B); session report (chunk C)
 - [ ] Child screens: mode picker, role play (Dialogue, Echo, Character, Exploration), Comfort Bar, break screen, Like / Not for me, check-in, reward
 - [ ] "Before vs After" comparison page (paper screenshots vs new screens)
 - [ ] Accessibility pass: contrast, target sizes, labels, focus states, reduced motion

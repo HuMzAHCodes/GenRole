@@ -14,11 +14,33 @@ GenRole+ is the interactive prototype for Milestone 2 of the CS-261 Human and Co
 - A session report for the teacher
 - A redesigned teacher flow: student list, skill cards with search, a 4-step wizard, and the script as editable scene cards
 
-This is a frontend-only prototype. AI generation is simulated with prepared content, and data is stored in the browser.
+This is a frontend-only prototype. AI generation is simulated with prepared content, and data is stored in the browser (use "Reset demo data" in the footer to start again).
+
+## Build status
+
+| Chunk | Screens | Status |
+|---|---|---|
+| A | Students (W01), Student profile + Comfort Profile (W02) | Done |
+| B | Create wizard (W03-W07) | Next |
+| C | Child session (W08-W13) and session report (W14) | Planned |
+| D | Before vs After (W15), accessibility pass | Planned |
 
 ## Run locally
 
-The app is not scaffolded yet. Instructions will be added in Phase 2.
+Needs Node.js 20 or newer.
+
+```powershell
+npm install
+npm run dev
+```
+
+Then open the address Vite prints (usually http://localhost:5173).
+
+Other commands: `npm run build` (production build into `dist/`), `npm run preview` (serve the build), `npm run lint`.
+
+## Tech
+
+Vite, React 19, React Router 7, Tailwind CSS 4, lucide-react icons. `vercel.json` sends every path to `index.html` so deep links work on Vercel.
 
 ## Live demo
 
