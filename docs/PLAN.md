@@ -7,7 +7,7 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [x] Decide evaluation approach (expert-based, option 3)
 - [x] Create GitHub repos: `HuMzAHCodes/GenRole` (public, app + public docs) and `HuMzAHCodes/GenRole_Docs` (private, `docs/private/`)
 - [x] Write public and private docs
-- [ ] User connects both folders to GitHub and pushes (commands in `private/RESUME_HERE.md`)
+- [x] User connects both folders to GitHub and pushes (commands in `private/RESUME_HERE.md`)
 
 ## Phase 1: Navigation design and low-fidelity wireframes (Task 1)
 - [x] Navigation map (D01)
@@ -19,9 +19,9 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 ## Phase 2: Interactive prototype v1 (Task 2)
 - [x] Scaffold Vite + React + Tailwind project; design tokens; shared state with localStorage (chunk A)
 - [x] Mock data: students, skills, generated scenes, scripts
-- [~] Scene art: own SVG illustrations in cartoon, realistic and sketch styles done; free-licence photos for "Real photo" still to be added by the user
-- [~] Teacher screens: student list and Comfort Profile (chunk A) and the 4-step wizard + approved screen (chunk B) done; session report (chunk C)
-- [ ] Child screens: mode picker, role play (Dialogue, Echo, Character, Exploration), Comfort Bar, break screen, Like / Not for me, check-in, reward
+- [x] Scene art: own SVG illustrations in cartoon, realistic and sketch styles, plus AI-generated photos for "Real photo" (D2.17)
+- [x] Teacher screens: student list and Comfort Profile (chunk A), the 4-step wizard + approved screen (chunk B), report list + session report (chunk C)
+- [x] Child screens: mode picker, role play (Dialogue, Echo, Character, Exploration), Comfort Bar, break screen, Like / Not for me, check-in, reward (chunk C)
 - [ ] "Before vs After" comparison page (paper screenshots vs new screens)
 - [ ] Accessibility pass: contrast, target sizes, labels, focus states, reduced motion
 - [ ] User deploys v1 to Vercel; keep a `v1` branch with its own preview URL

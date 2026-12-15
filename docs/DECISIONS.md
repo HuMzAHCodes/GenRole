@@ -209,6 +209,32 @@ Organised by phase. Each decision lists the options considered (always including
 - **Chosen:** Approve saves the role play to the child's profile and opens W07, which clears the draft once; "Edit script" on W07 reloads the saved role play into step 4, and approving again replaces it instead of making a copy.
 - **Bug found by testing and fixed:** W07 first cleared the draft every time it changed, so "Edit script" opened an empty editor and bounced back to step 1. It now clears the draft only once, when the page first opens.
 
+### D2.17 Scene photos
+- **Chosen:** AI-generated photos (Leonardo.ai) of empty places, prompted for calm muted colours, no people, no text and empty floor at child height (prompts in `docs/figures/_source/leonardo_prompts.md`, credits in `docs/PHOTO_CREDITS.md`). The two drawn characters (realistic style, with a soft ground shadow) stand on top of the photo, closer to the centre than in the drawings, so the child always sees who is talking.
+- **Options considered:** stock photos from Pexels (rejected: hard to find five matching, people-free, low-contrast school photos); photos without characters (rejected: the child loses the "who is speaking / which one is me" cue the other styles give).
+
+### D2.18 Child session as its own full-screen layout
+- **Chosen:** the session (`/session/:rolePlayId`, `/play`, `/check-in`, `/reward`) sits outside the teacher layout: no teacher navigation, only the mode or title, the scene counter and "Exit session". Teacher messages (toasts) are cleared when it opens. "Exit session" asks for confirmation; ending early is saved to Reports.
+- **Reason:** fewer things on screen for the child (U5, calm design); the child cannot wander into teacher screens; a stray tap does not end the session (error prevention).
+
+### D2.19 How the four modes behave
+- **Chosen:** Echo shows every line at once and the cue "Your turn: say it after your teacher". Dialogue reveals lines one at a time with "Next line"; "Your turn" appears on the child's line. Character shows the other character's lines but replaces the child's with "(Say it in your own words)". Exploration shows only the place (no characters, no lines) and three hints on request: look, sentence starter, example answer.
+- **Recommended mode:** the easiest mode the child has not finished yet, taken from their past sessions, and selected by default so "Start" is one tap. Modes finished before are marked "Done before".
+- **Reason:** follows the paper's easy-to-hard progression (Sec. 5) and makes it visible (U6); hints only on request keep Exploration open-ended (U10).
+
+### D2.20 Comfort Bar and breaks
+- **Chosen:** Pause, Sound and Motion are single taps, show their state in words ("Sound: On"), and use `aria-pressed`. "I need a break" is the largest control (64 px tall, 256 px wide). Pause and "I need a break" open the same calm overlay (titles "Paused." / "Break time."); sound fades out and pictures stop while it is open. The overlay offers "I'm ready", "Go on with sound off" (only when sound was on) and "End session"; Escape works like "I'm ready". The Comfort Bar stays at the bottom of the screen at every width.
+- **Sound:** a soft hum made in the browser (Web Audio), quiet and fading in and out; it never starts until a person turns sound on (calm preset). Turning sound on uses the child's own level, or "Low" if the profile has sound off; motion on uses the child's level, or "Gentle".
+- **Change from W11:** the wireframe's "Keep sound off" was renamed "Go on with sound off" because it also resumes the session.
+
+### D2.21 Session events and the report
+- **Chosen:** each break or pause is stored with its scene, time since start, how long it lasted, how it ended, and whether sound or moving pictures were on at that moment; sound and motion changes, hints and ending early are stored too. Like / Not for me is stored per scene. The report lists every scene in order; scenes with a break or pause get a thicker outline and the words "Needed a rest". The suggestion panel proposes Sound: Off when a break happened with sound on (or sound was turned off), and Motion: Still likewise; it only offers changes that differ from the current Comfort Profile, so after "Update Comfort Profile" it says the profile already has them.
+- **Demo data:** four fictional past sessions (Ahmed x2, Sara, Zainab) so Reports is not empty; saved data from earlier builds gets them added on load without losing the teacher's changes.
+- **Reason:** FR5 and task T3 ("find the paused scene"): the scene is named in words, not only marked by colour (UR6).
+
+### D2.22 Leaving the session
+- **Bug found by testing and fixed:** "Finish" on the reward screen first reset the live session, which made the screen jump back to the mode picker instead of the student list. Leaving a session now only forgets the saved copy of the live session; the next visit starts fresh at the mode picker.
+
 ### D2.8 Touch target check
 - An automated check (Playwright) measured every visible button, link and input on W01 and W02. Three were under 44 px tall (student-name links, the logo link, the breadcrumb link). The name links were removed (the "Open profile" button does the same job) and the other two were enlarged to 44 px. Only the hidden "Skip to main content" link remains small, which is expected until it receives keyboard focus.
 

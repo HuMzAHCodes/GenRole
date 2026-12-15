@@ -16,14 +16,14 @@ Teacher app (top navigation: Students | Create | Reports)
 │   ├── Step 4  Script editor + preview   /create/script
 │   └── Approved                          /create/approved
 ├── Reports
-│   ├── Report list                       /reports
+│   ├── Report list (filter by child)     /reports  (?student=<id> from a profile)
 │   └── Session report                    /reports/:sessionId
 └── Before vs After (demo page)           /compare
 
 Child session (full screen, no teacher navigation)
 ├── Mode picker                           /session/:rolePlayId
 ├── Role play (Echo / Dialogue / Character / Exploration)  /session/:rolePlayId/play
-│   └── Break overlay (on top of the role play)
+│   └── Break / pause overlay (on top of the role play)
 ├── Feelings check-in                     /session/:rolePlayId/check-in
 └── Reward                                /session/:rolePlayId/reward
 ```
@@ -92,14 +92,15 @@ Rules:
 | Requirement | Screen(s) | Component file(s) |
 |---|---|---|
 | FR1 | 2 | `pages/teacher/StudentProfilePage.jsx`, `components/teacher/ComfortProfileForm.jsx`, `ComfortPreview.jsx`, `data/comfortOptions.js` |
-| FR2 | 9, 10 | |
-| FR3 | 11 | |
-| FR4 | 9, 12 | |
-| FR5 | 14 | |
+| FR2 | 9, 10 | `components/session/ComfortBar.jsx`, `pages/child/RolePlayPage.jsx`, `audio/ambientSound.js`, `hooks/useAmbientSound.js` |
+| FR3 | 11 | `components/session/RestOverlay.jsx`, `state/sessionRunReducer.js` (START_REST / END_REST) |
+| FR4 | 9, 12 | `components/session/SceneReactionButtons.jsx`, `pages/child/CheckInPage.jsx`, `components/session/FeelingFace.jsx`, `data/checkInOptions.js` |
+| FR5 | 14 | `pages/teacher/reports/ReportListPage.jsx`, `SessionReportPage.jsx`, `components/report/*`, `data/sessionEvents.js`, `state/SessionRunProvider.jsx` |
 | FR6 | 1 | `pages/teacher/StudentListPage.jsx`, `components/teacher/StudentCard.jsx` |
 | FR7 | 3 | `pages/teacher/create/SkillStepPage.jsx`, `components/wizard/SkillCard.jsx`, `FilterChips.jsx`, `AddOwnSkillDialog.jsx`, `data/skills.js` |
 | FR8 | 6 | `pages/teacher/create/ScriptStepPage.jsx`, `components/wizard/SceneCard.jsx`, `ScriptLine.jsx`, `ChildViewPreview.jsx`, `data/mockGenerator.js` |
 | FR9 | 3-5 | `components/wizard/StepBar.jsx`, `GenerationProgress.jsx`, `pages/teacher/create/GeneratingStepPage.jsx` |
-| FR10 | 9, 10 | |
-| UR1-UR3 | 9-11 | |
+| F6 (mode picker) | 8 | `pages/child/ModePickerPage.jsx`, `components/session/ModeCard.jsx`, `data/sessionModes.js` |
+| FR10 | 9, 10 | `components/session/TurnCue.jsx`, `SceneCounter.jsx`, `HintPanel.jsx`, `data/sessionModes.js` |
+| UR1-UR3 | 9-11 | `ComfortBar.jsx` (Pause and break 64 px tall), `SpeechBubble.jsx` (text 20-28 px), `RewardSticker.jsx` (no flashing), calm preset respected at session start |
 | UR6 | all | plain labels everywhere; `SegmentedControl` (text options), icons always beside text |

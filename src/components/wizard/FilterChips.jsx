@@ -1,4 +1,4 @@
-// Row of toggle chips used to narrow the skill list to one group.
+// Row of toggle chips that narrow a list: skills by group (W03) or reports by child (W14).
 export default function FilterChips({ label, options, selectedValue, onSelect }) {
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-2">

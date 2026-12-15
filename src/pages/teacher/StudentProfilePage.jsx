@@ -46,17 +46,19 @@ export default function StudentProfilePage() {
     }
   }
 
-  const createdRolePlayTitles = state.rolePlays
+  // Role plays made in the wizard can be started from here; the older demo ones are titles only.
+  const createdRolePlays = state.rolePlays
     .filter((rolePlay) => rolePlay.studentId === student.id)
-    .map((rolePlay) => rolePlay.title);
-  const pastRolePlayTitles = [...createdRolePlayTitles, ...(state.pastRolePlays[student.id] ?? [])];
+    .map((rolePlay) => ({ key: rolePlay.id, title: rolePlay.title, rolePlayId: rolePlay.id }));
+  const demoRolePlays = (state.pastRolePlays[student.id] ?? []).map((rolePlayTitle) => ({ key: rolePlayTitle, title: rolePlayTitle, rolePlayId: null }));
+  const pastRolePlays = [...createdRolePlays, ...demoRolePlays];
 
   return (
     <>
       <PageHeader title={student.name} breadcrumbs={[{ label: "Students", to: "/students" }, { label: student.name }]} />
 
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
-        <StudentProfileSummary student={student} pastRolePlayTitles={pastRolePlayTitles} />
+        <StudentProfileSummary student={student} pastRolePlays={pastRolePlays} />
         <ComfortProfileForm
           childName={student.name}
           draftProfile={draftProfile}

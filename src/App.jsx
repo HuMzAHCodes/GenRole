@@ -1,5 +1,5 @@
 // Routes for the whole app (navigation map D01). Teacher screens share TeacherLayout;
-// the child session (added in chunk C) uses its own full-screen layout.
+// the child session uses its own full-screen layout with no teacher navigation.
 import { Navigate, RouterProvider, createBrowserRouter, useParams } from "react-router-dom";
 import TeacherLayout from "./components/layout/TeacherLayout";
 import StudentListPage from "./pages/teacher/StudentListPage";
@@ -13,6 +13,13 @@ import GeneratingStepPage from "./pages/teacher/create/GeneratingStepPage";
 import ScriptStepPage from "./pages/teacher/create/ScriptStepPage";
 import ApprovedPage from "./pages/teacher/create/ApprovedPage";
 import NotFoundPage from "./pages/shared/NotFoundPage";
+import ReportListPage from "./pages/teacher/reports/ReportListPage";
+import SessionReportPage from "./pages/teacher/reports/SessionReportPage";
+import SessionLayout from "./pages/child/SessionLayout";
+import ModePickerPage from "./pages/child/ModePickerPage";
+import RolePlayPage from "./pages/child/RolePlayPage";
+import CheckInPage from "./pages/child/CheckInPage";
+import RewardPage from "./pages/child/RewardPage";
 
 // Re-mount the profile page when the teacher switches child, so no draft leaks between children.
 function StudentProfileRoute() {
@@ -39,19 +46,23 @@ const router = createBrowserRouter([
           { path: "approved/:rolePlayId", element: <ApprovedPage /> },
         ],
       },
-      {
-        path: "/session/:rolePlayId",
-        element: <ComingSoonPage title="Child session" description="The child's role-play screens arrive in the next build." />,
-      },
-      {
-        path: "/reports/*",
-        element: <ComingSoonPage title="Reports" description="Session reports arrive once the child session is built." />,
-      },
+      { path: "/reports", element: <ReportListPage /> },
+      { path: "/reports/:sessionId", element: <SessionReportPage /> },
       {
         path: "/compare",
         element: <ComingSoonPage title="Before vs After" description="The comparison with the original GenRole arrives in the final build." />,
       },
       { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+  {
+    path: "/session/:rolePlayId",
+    element: <SessionLayout />,
+    children: [
+      { index: true, element: <ModePickerPage /> },
+      { path: "play", element: <RolePlayPage /> },
+      { path: "check-in", element: <CheckInPage /> },
+      { path: "reward", element: <RewardPage /> },
     ],
   },
 ]);

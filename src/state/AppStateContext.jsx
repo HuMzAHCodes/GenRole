@@ -1,11 +1,12 @@
 // Provides the app's data and actions to every screen, and keeps it saved in the browser.
 import { useEffect, useMemo, useReducer } from "react";
 import { AppStateContext } from "./contexts";
-import { ACTIONS, appReducer, createInitialState } from "./appReducer";
+import { ACTIONS, appReducer, createInitialState, upgradeSavedState } from "./appReducer";
 import { clearSavedState, loadSavedState, saveState } from "./storage";
 
 function loadStartingState() {
-  return loadSavedState() ?? createInitialState();
+  const savedState = loadSavedState();
+  return savedState ? upgradeSavedState(savedState) : createInitialState();
 }
 
 export function AppStateProvider({ children }) {
@@ -21,6 +22,7 @@ export function AppStateProvider({ children }) {
         dispatch({ type: ACTIONS.UPDATE_COMFORT_PROFILE, studentId, comfortProfile }),
       addStudent: ({ name, age, goal }) => dispatch({ type: ACTIONS.ADD_STUDENT, name, age, goal }),
       saveRolePlay: (rolePlay) => dispatch({ type: ACTIONS.SAVE_ROLE_PLAY, rolePlay }),
+      saveSession: (session) => dispatch({ type: ACTIONS.SAVE_SESSION, session }),
       resetDemoData: () => {
         clearSavedState();
         dispatch({ type: ACTIONS.RESET_DEMO_DATA });

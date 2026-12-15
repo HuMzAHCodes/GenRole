@@ -15,7 +15,12 @@ export function ToastProvider({ children }) {
     hideTimerRef.current = window.setTimeout(() => setCurrentToast(null), TOAST_VISIBLE_MS);
   }, []);
 
-  const contextValue = useMemo(() => ({ showToast }), [showToast]);
+  const hideToast = useCallback(() => {
+    window.clearTimeout(hideTimerRef.current);
+    setCurrentToast(null);
+  }, []);
+
+  const contextValue = useMemo(() => ({ showToast, hideToast }), [showToast, hideToast]);
 
   return (
     <ToastContext.Provider value={contextValue}>
