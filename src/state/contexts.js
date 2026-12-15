@@ -3,3 +3,4 @@ import { createContext } from "react";
 
 export const AppStateContext = createContext(null);
 export const ToastContext = createContext(null);
+export const CreateWizardContext = createContext(null);

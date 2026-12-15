@@ -14,3 +14,8 @@ export function useStudent(studentId) {
   const { state } = useAppState();
   return state.students.find((student) => student.id === studentId) ?? null;
 }
+
+export function useRolePlay(rolePlayId) {
+  const { state } = useAppState();
+  return state.rolePlays.find((rolePlay) => rolePlay.id === rolePlayId) ?? null;
+}

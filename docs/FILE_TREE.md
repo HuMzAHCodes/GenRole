@@ -1,6 +1,6 @@
 # File tree
 
-Update this file whenever files are added, moved or removed. Status: chunk A of Phase 2 built (16 Dec 2026).
+Update this file whenever files are added, moved or removed. Status: chunks A and B of Phase 2 built (16 Dec 2026).
 
 ```
 genrole-plus/
@@ -19,7 +19,12 @@ genrole-plus/
 │   │   └── applyThemedFavicon.js builds the browser-tab icon from the theme colours
 │   ├── data/
 │   │   ├── comfortOptions.js  Comfort Profile options, calm preset, speech text sizes, summary chips
-│   │   └── students.js        demo students (Ahmed = persona) and past role plays
+│   │   ├── students.js        demo students (Ahmed = persona) and past role plays
+│   │   ├── skills.js          30 skills in GenRole's six groups (Li et al., 2026, Sec. 3.2)
+│   │   ├── settings.js        scene settings (canteen, classroom, playground, library, room), place matching, example places
+│   │   ├── scriptTemplates.js prepared scripts with alternative wordings (stand-in for GPT-4)
+│   │   ├── mockGenerator.js   generateRolePlay, generation steps, regenerate / edit / undo a line
+│   │   └── wizard.js          wizard step names and the empty draft
 │   ├── state/
 │   │   ├── contexts.js        React context objects
 │   │   ├── AppStateContext.jsx provider: reducer + localStorage saving + actions
@@ -32,13 +37,20 @@ genrole-plus/
 │   │   ├── common/            Button, Card, Chip, InitialsAvatar, LogoMark, ModalDialog, PageHeader,
 │   │   │                      SearchInput, SegmentedControl (radio group), TextField, Toast
 │   │   ├── layout/            TeacherLayout (skip link, nav, footer with reset), TopNavigation
-│   │   └── teacher/           StudentCard, AddStudentDialog, StudentProfileSummary,
-│   │                          ComfortProfileForm, ComfortPreview
+│   │   ├── teacher/           StudentCard, AddStudentDialog, StudentProfileSummary,
+│   │   │                      ComfortProfileForm, ComfortPreview
+│   │   ├── wizard/            StepBar, WizardFooter, ChildSelect, FilterChips, SkillCard, AddOwnSkillDialog,
+│   │   │                      NumberStepper, ComfortSummaryPanel, GenerationProgress, SceneCard,
+│   │   │                      ScriptLine, ChildViewPreview
+│   │   └── art/               SceneArt (style + motion + photo fallback), SceneBackground (5 places),
+│   │                          CharacterFigure, sceneArtStyles (paint per visual style, theme colours only)
 │   └── pages/
 │       ├── teacher/           StudentListPage (W01), StudentProfilePage (W02)
-│       └── shared/            NotFoundPage, ComingSoonPage (placeholder for chunks B-D)
+│       │   └── create/        CreateLayout, CreateStartRedirect, SkillStepPage (W03), ScenesStepPage (W04),
+│       │                      GeneratingStepPage (W05), ScriptStepPage (W06), ApprovedPage (W07)
+│       └── shared/            NotFoundPage, ComingSoonPage (placeholder for chunks C-D)
 └── docs/                      project documentation (see docs/README.md)
     └── private/               separate private repo (GenRole_Docs), ignored here
 ```
 
-Planned for later chunks: `src/pages/teacher/` wizard steps and reports, `src/pages/child/` session screens, `src/components/child/` (Comfort Bar, break overlay, scene art), `src/pages/compare/`.
+Planned for later chunks: `src/pages/teacher/` reports, `src/pages/child/` session screens, `src/components/child/` (Comfort Bar, break overlay, turn cue, hint cards), `src/pages/compare/`, optional `public/images/` photos.

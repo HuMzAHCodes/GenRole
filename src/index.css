@@ -86,3 +86,45 @@
 .soft-fade-in {
   animation: soft-fade-in 240ms ease-out both;
 }
+
+/*
+  Scene motion (Comfort Profile "Motion"). Still = no animation at all.
+  Gentle = slow drifting background details. Full = faster drift plus characters bobbing.
+  The reduced-motion rule above switches all of this off when the system asks for it.
+*/
+@keyframes scene-drift {
+  from {
+    transform: translateX(-6px);
+  }
+  to {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes scene-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.scene-motion-gentle .scene-drift,
+.scene-motion-full .scene-drift,
+.scene-motion-full .scene-bob {
+  transform-box: fill-box;
+}
+
+.scene-motion-gentle .scene-drift {
+  animation: scene-drift 8s ease-in-out infinite alternate;
+}
+
+.scene-motion-full .scene-drift {
+  animation: scene-drift 3s ease-in-out infinite alternate;
+}
+
+.scene-motion-full .scene-bob {
+  animation: scene-bob 2.4s ease-in-out infinite;
+}

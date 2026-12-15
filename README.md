@@ -21,8 +21,8 @@ This is a frontend-only prototype. AI generation is simulated with prepared cont
 | Chunk | Screens | Status |
 |---|---|---|
 | A | Students (W01), Student profile + Comfort Profile (W02) | Done |
-| B | Create wizard (W03-W07) | Next |
-| C | Child session (W08-W13) and session report (W14) | Planned |
+| B | Create wizard (W03-W07) | Done |
+| C | Child session (W08-W13) and session report (W14) | Next |
 | D | Before vs After (W15), accessibility pass | Planned |
 
 ## Run locally
@@ -37,6 +37,10 @@ npm run dev
 Then open the address Vite prints (usually http://localhost:5173).
 
 Other commands: `npm run build` (production build into `dist/`), `npm run preview` (serve the build), `npm run lint`.
+
+## Real photos (optional)
+
+The "Real photo" visual style looks for `public/images/canteen.jpg`, `classroom.jpg`, `playground.jpg`, `library.jpg` and `room.jpg`. Until a photo is added, that scene shows the realistic drawing with a small note. Use free-licence photos (for example from Unsplash or Pexels) without people's faces.
 
 ## Tech
 

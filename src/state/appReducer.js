@@ -14,6 +14,7 @@ export function createInitialState() {
 export const ACTIONS = {
   UPDATE_COMFORT_PROFILE: "update-comfort-profile",
   ADD_STUDENT: "add-student",
+  SAVE_ROLE_PLAY: "save-role-play",
   RESET_DEMO_DATA: "reset-demo-data",
 };
 
@@ -51,6 +52,18 @@ export function appReducer(state, action) {
         ...state,
         students: [...state.students, newStudent],
         pastRolePlays: { ...state.pastRolePlays, [newStudent.id]: [] },
+      };
+    }
+
+    case ACTIONS.SAVE_ROLE_PLAY: {
+      // Add a newly approved role play, or replace it if the teacher edited an existing one.
+      const alreadySaved = state.rolePlays.some((rolePlay) => rolePlay.id === action.rolePlay.id);
+      const savedRolePlay = { ...action.rolePlay, approvedAt: new Date().toISOString() };
+      return {
+        ...state,
+        rolePlays: alreadySaved
+          ? state.rolePlays.map((rolePlay) => (rolePlay.id === savedRolePlay.id ? savedRolePlay : rolePlay))
+          : [savedRolePlay, ...state.rolePlays],
       };
     }
 

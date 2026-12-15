@@ -180,6 +180,35 @@ Organised by phase. Each decision lists the options considered (always including
 - **Options considered:** a JavaScript theme object passed through React context (rejected: every component would need to read it; CSS variables already reach everything, including SVG art); Tailwind's default palette classes such as `bg-blue-700` (rejected: changing the theme would mean editing every component).
 - **Rule for later chunks:** scene art and new components must use `var(--color-...)` or token classes, never hex values.
 
+### D2.10 Skill list content
+- **Chosen:** 30 skills in the six groups GenRole itself uses (Social Rules, Basic Communication, Social Emotion, Problem Solving, Social Conversation, Friendship Building; Li et al., 2026, Sec. 3.2), five per group, plus "Add your own skill".
+- **Reason:** keeps the redesign comparable with the original (same content, better presentation, U2). The paper does not list every skill, so skills inside each group were written by us from common social-skills goals.
+
+### D2.11 Wizard draft and navigation
+- **Chosen:** the draft role play is kept in a wizard context and saved to sessionStorage, so going to the Comfort Profile from step 2 ("Change Comfort Profile") or refreshing does not lose work. "Create role play" on a student card starts a fresh draft for that child; the plain Create tab continues an unfinished draft. "Start over" clears it. Opening a later step without the earlier answers sends the teacher back to step 1.
+- **Options considered:** keep the draft only in memory (rejected: lost on refresh or when visiting the Comfort Profile); save drafts into localStorage with the approved role plays (rejected: half-finished drafts would appear as real role plays).
+
+### D2.12 Validation instead of disabled buttons
+- **Chosen:** Next and Generate are always enabled; pressing them with missing answers shows a plain message next to the field ("Choose a skill card, or add your own skill", "Describe where the role play happens, or tap one of the examples").
+- **Change from wireframe W04:** the wireframe note said Generate stays disabled until the place is filled in. Changed because a disabled button cannot tell the user why it does nothing (poor feedback, low-contrast state), while an inline message explains the problem and how to fix it (Nielsen: help users recognise, diagnose and recover from errors).
+
+### D2.13 Simulated generation
+- **Chosen:** prepared scripts (two templates: a "request" script for asking skills and a general one), with three wordings per line; 650 ms per progress item, then the script opens by itself. Place text is matched by keywords to one of five scene settings (canteen, classroom, playground, library, room).
+- **Deliberate detail:** Ahmed's first child line is generated in a formal wording ("Might I request a glass of water?") so task T2's "edit one line" step matches the Milestone 1 scenario and the paper's finding that teachers simplified formal lines (pilot P16).
+- **Options considered:** instant generation (rejected: would hide the progress pattern, FR9); a real AI call (rejected, D0.9).
+
+### D2.14 Script editing
+- **Chosen:** each line has Edit (Enter saves, Escape cancels), New wording (cycles to another prepared wording) and Undo (appears after a change, steps back one change at a time). Empty lines are refused with a message. The preview shows the open scene with the child's Comfort Profile.
+- **Change during the build:** the preview first placed both speech bubbles on top of the picture; they overlapped each other and hid the scene, so they were moved under the picture with the speaker's name (teacher's character left, child right).
+
+### D2.15 Scene art
+- **Chosen:** our own SVG drawings of five places and two simple characters, painted only with theme colours (D2.9) in three styles: cartoon (bold outlines, soft fills), realistic drawing (thin lines, shadows), simple sketch (lines only). "Real photo" loads `public/images/<place>.jpg` and falls back to the realistic drawing with a visible note when the photo is missing. Motion "Gentle" drifts background details slowly; "Full" adds faster drift and character bobbing; "Still" and the system reduced-motion setting stop all movement. The child's character always wears the accent colour so the child can find themselves.
+- **Options considered:** reuse GenRole's images (rejected, D0.10: licence is CC BY-NC-ND and reuse would be reimplementation); stock illustrations (rejected: hard to match four styles and the theme).
+
+### D2.16 Approve and edit again
+- **Chosen:** Approve saves the role play to the child's profile and opens W07, which clears the draft once; "Edit script" on W07 reloads the saved role play into step 4, and approving again replaces it instead of making a copy.
+- **Bug found by testing and fixed:** W07 first cleared the draft every time it changed, so "Edit script" opened an empty editor and bounced back to step 1. It now clears the draft only once, when the page first opens.
+
 ### D2.8 Touch target check
 - An automated check (Playwright) measured every visible button, link and input on W01 and W02. Three were under 44 px tall (student-name links, the logo link, the breadcrumb link). The name links were removed (the "Open profile" button does the same job) and the other two were enlarged to 44 px. Only the hidden "Skip to main content" link remains small, which is expected until it receives keyboard focus.
 

@@ -18,9 +18,9 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 
 ## Phase 2: Interactive prototype v1 (Task 2)
 - [x] Scaffold Vite + React + Tailwind project; design tokens; shared state with localStorage (chunk A)
-- [ ] Mock data: students, skills, generated scenes, scripts
-- [ ] Scene art: own SVG illustrations (cartoon and sketch versions) + free-licence photos for "Real photo"
-- [~] Teacher screens: student list and Comfort Profile done (chunk A); 4-step wizard and approved screen (chunk B); session report (chunk C)
+- [x] Mock data: students, skills, generated scenes, scripts
+- [~] Scene art: own SVG illustrations in cartoon, realistic and sketch styles done; free-licence photos for "Real photo" still to be added by the user
+- [~] Teacher screens: student list and Comfort Profile (chunk A) and the 4-step wizard + approved screen (chunk B) done; session report (chunk C)
 - [ ] Child screens: mode picker, role play (Dialogue, Echo, Character, Exploration), Comfort Bar, break screen, Like / Not for me, check-in, reward
 - [ ] "Before vs After" comparison page (paper screenshots vs new screens)
 - [ ] Accessibility pass: contrast, target sizes, labels, focus states, reduced motion

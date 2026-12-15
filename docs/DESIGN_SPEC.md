@@ -97,9 +97,9 @@ Rules:
 | FR4 | 9, 12 | |
 | FR5 | 14 | |
 | FR6 | 1 | `pages/teacher/StudentListPage.jsx`, `components/teacher/StudentCard.jsx` |
-| FR7 | 3 | |
-| FR8 | 6 | |
-| FR9 | 3-5 | |
+| FR7 | 3 | `pages/teacher/create/SkillStepPage.jsx`, `components/wizard/SkillCard.jsx`, `FilterChips.jsx`, `AddOwnSkillDialog.jsx`, `data/skills.js` |
+| FR8 | 6 | `pages/teacher/create/ScriptStepPage.jsx`, `components/wizard/SceneCard.jsx`, `ScriptLine.jsx`, `ChildViewPreview.jsx`, `data/mockGenerator.js` |
+| FR9 | 3-5 | `components/wizard/StepBar.jsx`, `GenerationProgress.jsx`, `pages/teacher/create/GeneratingStepPage.jsx` |
 | FR10 | 9, 10 | |
 | UR1-UR3 | 9-11 | |
 | UR6 | all | plain labels everywhere; `SegmentedControl` (text options), icons always beside text |

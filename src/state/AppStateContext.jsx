@@ -20,6 +20,7 @@ export function AppStateProvider({ children }) {
       updateComfortProfile: (studentId, comfortProfile) =>
         dispatch({ type: ACTIONS.UPDATE_COMFORT_PROFILE, studentId, comfortProfile }),
       addStudent: ({ name, age, goal }) => dispatch({ type: ACTIONS.ADD_STUDENT, name, age, goal }),
+      saveRolePlay: (rolePlay) => dispatch({ type: ACTIONS.SAVE_ROLE_PLAY, rolePlay }),
       resetDemoData: () => {
         clearSavedState();
         dispatch({ type: ACTIONS.RESET_DEMO_DATA });
