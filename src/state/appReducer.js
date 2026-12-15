@@ -2,27 +2,39 @@
 import { INITIAL_STUDENTS, INITIAL_PAST_ROLE_PLAYS } from "../data/students";
 import { DEFAULT_COMFORT_PROFILE } from "../data/comfortOptions";
 import { INITIAL_SESSIONS } from "../data/demoSessions";
+import { createDemoRolePlays } from "../data/demoRolePlays";
 
 // Raised when the shape of saved data changes, so older saved data can be upgraded on load.
-const DATA_VERSION = 2;
+const DATA_VERSION = 3;
 
 export function createInitialState() {
   return {
     students: INITIAL_STUDENTS,
     pastRolePlays: INITIAL_PAST_ROLE_PLAYS,
-    rolePlays: [],
+    rolePlays: createDemoRolePlays(),
     sessions: INITIAL_SESSIONS,
     dataVersion: DATA_VERSION,
   };
 }
 
-// Data saved before Reports existed (version 1) has no example sessions; add them and keep
-// everything the teacher already changed.
+// Data saved by an earlier build lacks the newer example data (demo sessions in version 2,
+// the ready-made demo role play in version 3). Add whatever is missing and keep everything the
+// teacher already changed.
+function addMissingById(savedItems = [], demoItems) {
+  const missingItems = demoItems.filter((demoItem) => !savedItems.some((savedItem) => savedItem.id === demoItem.id));
+  return [...savedItems, ...missingItems];
+}
+
 export function upgradeSavedState(savedState) {
   if (savedState.dataVersion === DATA_VERSION) return savedState;
-  const savedSessions = savedState.sessions ?? [];
-  const missingDemoSessions = INITIAL_SESSIONS.filter((demoSession) => !savedSessions.some((session) => session.id === demoSession.id));
-  return { ...createInitialState(), ...savedState, sessions: [...savedSessions, ...missingDemoSessions], dataVersion: DATA_VERSION };
+  const startingState = createInitialState();
+  return {
+    ...startingState,
+    ...savedState,
+    rolePlays: addMissingById(savedState.rolePlays, startingState.rolePlays),
+    sessions: addMissingById(savedState.sessions, startingState.sessions),
+    dataVersion: DATA_VERSION,
+  };
 }
 
 export const ACTIONS = {

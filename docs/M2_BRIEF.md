@@ -48,8 +48,8 @@ Also compare the new interface with the existing system in the paper, showing ho
 | 1 | Navigation structure and interaction flows | `docs/figures/diagrams/` D01-D04, `DESIGN_SPEC.md` | Done (Figma file shared) |
 | 2 | Initial wireframes and justification of the prototyping technique | `docs/figures/wireframes/` W01-W15, `DECISIONS.md` D1.1 | Done (Figma file shared) |
 | 3 | Final high-fidelity prototype screenshots and an accessible link | Vercel deployment of v2 | Not started |
-| 4 | Evidence of the Milestone 1 principles, rules and patterns | Annotated screenshots, traceability table in `DESIGN_SPEC.md` | Not started |
-| 5 | Comparison of the existing system and GenRole+ | Paper screenshots (U1-U10) vs new screens; in-app "Before vs After" page | Not started |
+| 4 | Evidence of the Milestone 1 principles, rules and patterns | Annotated screenshots, traceability table in `DESIGN_SPEC.md`, `ACCESSIBILITY.md` | Traceability and accessibility checks done; report section to write |
+| 5 | Comparison of the existing system and GenRole+ | Paper screenshots (U1-U10) vs new screens; in-app "Before vs After" page | App page done (`/compare`); report section to write |
 | 6 | Usability evaluation techniques, justification and findings | `EVALUATION.md` | Not started |
 | 7 | Before-and-after comparisons of at least 2 improvements | v1 and v2 deployments, `EVALUATION.md` | Not started |
 | 8 | Individual contribution of each member | `private/CONTRIBUTIONS.md` | Not started |

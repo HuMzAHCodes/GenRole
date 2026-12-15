@@ -54,6 +54,7 @@ export default function ScriptStepPage() {
       </p>
       <div className="grid gap-6 lg:grid-cols-[1fr_400px]">
         <div className="flex flex-col gap-3">
+          <h2 className="sr-only">Scenes</h2>
           {rolePlay.scenes.map((scene) => (
             <SceneCard
               key={scene.id}

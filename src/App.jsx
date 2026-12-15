@@ -4,7 +4,6 @@ import { Navigate, RouterProvider, createBrowserRouter, useParams } from "react-
 import TeacherLayout from "./components/layout/TeacherLayout";
 import StudentListPage from "./pages/teacher/StudentListPage";
 import StudentProfilePage from "./pages/teacher/StudentProfilePage";
-import ComingSoonPage from "./pages/shared/ComingSoonPage";
 import CreateLayout from "./pages/teacher/create/CreateLayout";
 import CreateStartRedirect from "./pages/teacher/create/CreateStartRedirect";
 import SkillStepPage from "./pages/teacher/create/SkillStepPage";
@@ -20,6 +19,7 @@ import ModePickerPage from "./pages/child/ModePickerPage";
 import RolePlayPage from "./pages/child/RolePlayPage";
 import CheckInPage from "./pages/child/CheckInPage";
 import RewardPage from "./pages/child/RewardPage";
+import BeforeAfterPage from "./pages/compare/BeforeAfterPage";
 
 // Re-mount the profile page when the teacher switches child, so no draft leaks between children.
 function StudentProfileRoute() {
@@ -48,10 +48,7 @@ const router = createBrowserRouter([
       },
       { path: "/reports", element: <ReportListPage /> },
       { path: "/reports/:sessionId", element: <SessionReportPage /> },
-      {
-        path: "/compare",
-        element: <ComingSoonPage title="Before vs After" description="The comparison with the original GenRole arrives in the final build." />,
-      },
+      { path: "/compare", element: <BeforeAfterPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

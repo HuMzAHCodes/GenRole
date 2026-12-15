@@ -23,7 +23,7 @@ This is a frontend-only prototype. AI generation is simulated with prepared cont
 | A | Students (W01), Student profile + Comfort Profile (W02) | Done |
 | B | Create wizard (W03-W07) | Done |
 | C | Child session (W08-W13) and session report (W14) | Done |
-| D | Before vs After (W15), accessibility pass | Next |
+| D | Before vs After (W15), accessibility pass | Done |
 
 ## Run locally
 
@@ -37,6 +37,10 @@ npm run dev
 Then open the address Vite prints (usually http://localhost:5173).
 
 Other commands: `npm run build` (production build into `dist/`), `npm run preview` (serve the build), `npm run lint`.
+
+## Before vs After page
+
+`/compare` shows each problem found in GenRole (U1-U10, Gap 1, Gap 2) as an unedited screenshot from the paper (Li et al., 2026, CC BY-NC-ND 4.0, in `public/compare/before/`) next to the GenRole+ screen that fixes it (`public/compare/after/`). The "After" screenshots can be re-taken with `docs/figures/_source/capture_after_screens.py`.
 
 ## Scene photos
 

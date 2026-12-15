@@ -235,6 +235,15 @@ Organised by phase. Each decision lists the options considered (always including
 ### D2.22 Leaving the session
 - **Bug found by testing and fixed:** "Finish" on the reward screen first reset the live session, which made the screen jump back to the mode picker instead of the student list. Leaving a session now only forgets the saved copy of the live session; the next visit starts fresh at the mode picker.
 
+### D2.23 Before vs After page
+- **Chosen:** one tab per problem (U1-U10) and per gap (Gap 1 child's comfort and voice, Gap 2 picture style), following the ARIA tabs pattern; the chosen tab is kept in the address (`/compare?item=u9`) so the report and the demo can link to one comparison. Left: the paper screenshot, unchanged, with numbered markers drawn by the page beside each problem and a numbered list under it. Right: a screenshot of the matching GenRole+ screen, what changed, and "Open this screen". Requirement chips and the paper's citation and licence are shown on the page.
+- **Why markers are drawn by the page:** the paper is CC BY-NC-ND 4.0, which allows sharing the figures (also in part) with credit but not sharing changed versions, so the images stay unedited and the markers are a separate layer. The annotated images from Milestone 1 stay in the private repo.
+- **Why static "After" screenshots:** they show exactly the state that fixes the problem (for example the break screen open) without setting anything up; "Open this screen" leads to the live screen. They are re-taken with `docs/figures/_source/capture_after_screens.py` when screens change (v2).
+- **Demo role play:** a ready-made, approved canteen role play for Ahmed (`demo-ahmed-canteen`, reward "Train sticker", formal line already simplified) so the session screens can be opened straight away from this page, from Ahmed's profile, and in the group's evaluation.
+
+### D2.24 Accessibility pass
+- **Chosen:** automated audit with axe-core (WCAG 2.0-2.2 A and AA rules plus best practice) on 19 screens and states, a keyboard-only walkthrough, a reduced-motion check and the earlier touch-target check. Two problems found and fixed: the "Create role play" buttons had a screen-reader name that did not contain their visible words (WCAG 2.5.3 Label in Name), and the script step jumped from h1 to h3 (heading order). The keyboard walkthrough found that closing the break screen lost keyboard focus; focus now returns to the button that opened it. Details in `ACCESSIBILITY.md`.
+
 ### D2.8 Touch target check
 - An automated check (Playwright) measured every visible button, link and input on W01 and W02. Three were under 44 px tall (student-name links, the logo link, the breadcrumb link). The name links were removed (the "Open profile" button does the same job) and the other two were enlarged to 44 px. Only the hidden "Skip to main content" link remains small, which is expected until it receives keyboard focus.
 

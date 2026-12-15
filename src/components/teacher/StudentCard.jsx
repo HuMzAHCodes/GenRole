@@ -42,7 +42,7 @@ export default function StudentCard({ student }) {
           to={`/create?student=${student.id}`}
           variant="primary"
           icon={Sparkles}
-          aria-label={`Create a role play for ${student.name}`}
+          aria-label={`Create role play for ${student.name}`}
         >
           Create role play
         </Button>

@@ -22,8 +22,8 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [x] Scene art: own SVG illustrations in cartoon, realistic and sketch styles, plus AI-generated photos for "Real photo" (D2.17)
 - [x] Teacher screens: student list and Comfort Profile (chunk A), the 4-step wizard + approved screen (chunk B), report list + session report (chunk C)
 - [x] Child screens: mode picker, role play (Dialogue, Echo, Character, Exploration), Comfort Bar, break screen, Like / Not for me, check-in, reward (chunk C)
-- [ ] "Before vs After" comparison page (paper screenshots vs new screens)
-- [ ] Accessibility pass: contrast, target sizes, labels, focus states, reduced motion
+- [x] "Before vs After" comparison page (paper screenshots vs new screens) (chunk D)
+- [x] Accessibility pass: contrast, target sizes, labels, focus states, reduced motion (chunk D, `ACCESSIBILITY.md`)
 - [ ] User deploys v1 to Vercel; keep a `v1` branch with its own preview URL
 
 ## Phase 3: Expert usability evaluation and v2 (Task 3)

@@ -1,6 +1,6 @@
 # File tree
 
-Update this file whenever files are added, moved or removed. Status: chunks A, B and C of Phase 2 built (16 Dec 2026).
+Update this file whenever files are added, moved or removed. Status: Phase 2 built, chunks A-D (16 Dec 2026).
 
 ```
 genrole-plus/
@@ -12,6 +12,8 @@ genrole-plus/
 ├── vite.config.js             Vite + React + Tailwind v4 plugin
 ├── vercel.json                sends every path to index.html (deep links on Vercel)
 ├── public/images/             five AI-generated scene photos for the "Real photo" style (docs/PHOTO_CREDITS.md)
+├── public/compare/before/     unedited screenshots from the GenRole paper (CC BY-NC-ND 4.0)
+├── public/compare/after/      GenRole+ screenshots for the Before vs After page
 ├── src/
 │   ├── main.jsx               entry: styles, AppStateProvider, ToastProvider, App
 │   ├── App.jsx                routes (createBrowserRouter); teacher screens inside TeacherLayout
@@ -29,7 +31,9 @@ genrole-plus/
 │   │   ├── sessionModes.js    four modes (easy to hard), recommended mode, Exploration hints
 │   │   ├── checkInOptions.js  Happy / Okay / Worried / Upset
 │   │   ├── sessionEvents.js   event types, report text, summary numbers, Comfort Profile suggestion
-│   │   └── demoSessions.js    four fictional past sessions for Reports
+│   │   ├── demoSessions.js    four fictional past sessions for Reports
+│   │   ├── demoRolePlays.js   ready-made approved canteen role play for Ahmed (demo-ahmed-canteen)
+│   │   └── comparisons.js     Before vs After content: U1-U10 and Gaps 1-2, markers, fixes, requirements, citation
 │   ├── state/
 │   │   ├── contexts.js        React context objects
 │   │   ├── AppStateContext.jsx provider: reducer + localStorage saving + actions
@@ -57,6 +61,7 @@ genrole-plus/
 │   │   ├── session/           SessionHeader, SceneCounter, ModeCard, ComfortBar, SpeechBubble, TurnCue,
 │   │   │                      SceneReactionButtons, HintPanel, RestOverlay, ExitSessionDialog, FeelingFace, RewardSticker
 │   │   ├── report/            SessionLink, SummaryTile, SceneEventList, ComfortSuggestionPanel
+│   │   ├── compare/           ComparisonTabs (ARIA tabs), MarkedImage (markers over unedited image), BeforePanel, AfterPanel
 │   │   └── art/               SceneArt (style + motion + photo with characters on top), SceneBackground (5 places),
 │   │                          CharacterFigure, sceneArtStyles (paint per visual style, theme colours only)
 │   └── pages/
@@ -65,9 +70,10 @@ genrole-plus/
 │       │                      GeneratingStepPage (W05), ScriptStepPage (W06), ApprovedPage (W07)
 │       │   └── reports/       ReportListPage, SessionReportPage (W14)
 │       ├── child/             SessionLayout, ModePickerPage (W08), RolePlayPage (W09/W10/W11), CheckInPage (W12), RewardPage (W13)
-│       └── shared/            NotFoundPage, ComingSoonPage (placeholder for Before vs After)
+│       ├── compare/           BeforeAfterPage (W15)
+│       └── shared/            NotFoundPage
 └── docs/                      project documentation (see docs/README.md)
     └── private/               separate private repo (GenRole_Docs), ignored here
 ```
 
-Planned for chunk D: `src/pages/compare/` (Before vs After).
+

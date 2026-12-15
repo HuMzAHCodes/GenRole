@@ -103,4 +103,5 @@ Rules:
 | F6 (mode picker) | 8 | `pages/child/ModePickerPage.jsx`, `components/session/ModeCard.jsx`, `data/sessionModes.js` |
 | FR10 | 9, 10 | `components/session/TurnCue.jsx`, `SceneCounter.jsx`, `HintPanel.jsx`, `data/sessionModes.js` |
 | UR1-UR3 | 9-11 | `ComfortBar.jsx` (Pause and break 64 px tall), `SpeechBubble.jsx` (text 20-28 px), `RewardSticker.jsx` (no flashing), calm preset respected at session start |
+| Comparison (M2 item 5) | 15 | `pages/compare/BeforeAfterPage.jsx`, `components/compare/*`, `data/comparisons.js`, `public/compare/` |
 | UR6 | all | plain labels everywhere; `SegmentedControl` (text options), icons always beside text |

@@ -1,6 +1,7 @@
 // Break and pause screen (W11, FR3). Opens on top of the role play from "I need a break" or
 // Pause; sound and motion stop while it is open. Built on the native <dialog>, so focus stays
-// inside it. Escape works like "I'm ready".
+// inside it. Escape works like "I'm ready". When it closes, focus goes back to the button that
+// opened it (Pause or "I need a break"), so keyboard users do not lose their place.
 import { useEffect, useRef } from "react";
 import { Pause } from "lucide-react";
 import Button from "../common/Button";
@@ -9,10 +10,12 @@ export default function RestOverlay({ restType, sceneNumber, wasSoundOn, onReady
   const dialogRef = useRef(null);
 
   useEffect(() => {
+    const openerElement = document.activeElement;
     const dialogElement = dialogRef.current;
     if (dialogElement && !dialogElement.open) dialogElement.showModal();
     return () => {
       if (dialogElement?.open) dialogElement.close();
+      if (openerElement instanceof HTMLElement && openerElement.isConnected) openerElement.focus();
     };
   }, []);
 
