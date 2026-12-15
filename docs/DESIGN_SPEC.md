@@ -76,6 +76,8 @@ Low-fidelity wireframes W01-W15 and diagrams D01-D04 are in `docs/figures/` (ind
 | `turn-accent` | #E9AE88 | "Your turn" cue only (the one warm accent) | text #4D2A14 on it 6.56:1 |
 | `turn-accent-text` | #4D2A14 | Text on the accent | |
 
+Where the theme lives: all tokens are defined once in the THEME block of `src/index.css` (D2.9). `on-primary` (#FFFFFF) is the text colour on primary. To change the theme, edit only that block, then re-check contrast.
+
 Rules:
 - One warm accent only, kept for the "Your turn" cue so it stands out without bright colour.
 - Colour is never the only signal: every state also has a text label or icon (UR6).

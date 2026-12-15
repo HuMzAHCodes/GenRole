@@ -53,7 +53,7 @@ export default function SegmentedControl({ label, description, options, value, o
               onKeyDown={(event) => handleKeyDown(event, optionIndex)}
               className={`min-h-12 min-w-28 rounded-lg border-2 px-4 text-base ${
                 isSelected
-                  ? "border-primary bg-primary font-bold text-white"
+                  ? "border-primary bg-primary font-bold text-on-primary"
                   : "border-control-border bg-surface text-ink hover:bg-primary-soft"
               }`}
             >

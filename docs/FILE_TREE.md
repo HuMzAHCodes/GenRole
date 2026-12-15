@@ -11,12 +11,12 @@ genrole-plus/
 ├── package.json / package-lock.json
 ├── vite.config.js             Vite + React + Tailwind v4 plugin
 ├── vercel.json                sends every path to index.html (deep links on Vercel)
-├── public/
-│   └── favicon.svg            GenRole+ logo mark
 ├── src/
 │   ├── main.jsx               entry: styles, AppStateProvider, ToastProvider, App
 │   ├── App.jsx                routes (createBrowserRouter); teacher screens inside TeacherLayout
-│   ├── index.css              Tailwind import, Dusty blue theme tokens, focus ring, reduced motion
+│   ├── index.css              THEME block (all colours, edit here only), focus ring, reduced motion
+│   ├── theme/
+│   │   └── applyThemedFavicon.js builds the browser-tab icon from the theme colours
 │   ├── data/
 │   │   ├── comfortOptions.js  Comfort Profile options, calm preset, speech text sizes, summary chips
 │   │   └── students.js        demo students (Ahmed = persona) and past role plays
@@ -29,7 +29,7 @@ genrole-plus/
 │   │   ├── ToastContext.jsx   provider for confirmation messages (aria-live)
 │   │   └── useToast.js        useToast()
 │   ├── components/
-│   │   ├── common/            Button, Card, Chip, InitialsAvatar, ModalDialog, PageHeader,
+│   │   ├── common/            Button, Card, Chip, InitialsAvatar, LogoMark, ModalDialog, PageHeader,
 │   │   │                      SearchInput, SegmentedControl (radio group), TextField, Toast
 │   │   ├── layout/            TeacherLayout (skip link, nav, footer with reset), TopNavigation
 │   │   └── teacher/           StudentCard, AddStudentDialog, StudentProfileSummary,

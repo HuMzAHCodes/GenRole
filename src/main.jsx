@@ -5,6 +5,9 @@ import "./index.css";
 import App from "./App";
 import { AppStateProvider } from "./state/AppStateContext";
 import { ToastProvider } from "./state/ToastContext";
+import { applyThemedFavicon } from "./theme/applyThemedFavicon";
+
+applyThemedFavicon();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

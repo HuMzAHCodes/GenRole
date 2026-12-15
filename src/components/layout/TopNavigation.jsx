@@ -2,6 +2,7 @@
 // (four golden rules of navigation: "Where am I?", "What can I do?").
 import { Link, NavLink } from "react-router-dom";
 import { Columns2, UserRound } from "lucide-react";
+import LogoMark from "../common/LogoMark";
 
 const SECTIONS = [
   { label: "Students", to: "/students" },
@@ -14,7 +15,7 @@ export default function TopNavigation() {
     <header className="border-b border-divider bg-surface">
       <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6">
         <Link to="/students" className="flex min-h-11 items-center gap-3 text-xl font-bold text-ink">
-          <img src="/favicon.svg" alt="" className="size-8" />
+          <LogoMark />
           GenRole+
         </Link>
 

@@ -3,7 +3,7 @@
 import { Link } from "react-router-dom";
 
 const VARIANT_CLASSES = {
-  primary: "bg-primary text-white border-primary hover:bg-primary-hover hover:border-primary-hover",
+  primary: "bg-primary text-on-primary border-primary hover:bg-primary-hover hover:border-primary-hover",
   secondary: "bg-surface text-ink border-control-border hover:bg-primary-soft",
   ghost: "bg-transparent text-primary border-transparent hover:bg-primary-soft",
 };

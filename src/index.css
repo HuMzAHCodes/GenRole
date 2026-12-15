@@ -1,23 +1,37 @@
 @import "tailwindcss";
 
 /*
-  Design tokens for the "Dusty blue" theme (see docs/DESIGN_SPEC.md and DECISIONS.md D2.1).
-  Every text pair was checked for WCAG AA contrast; control borders meet the 3:1 non-text rule.
+  ===================================================================================
+  THEME: the only place colours are defined. Change a value here and the whole app
+  (buttons, cards, text, logo, browser-tab icon, scene art) follows.
+  Current theme: "Dusty blue" (docs/DESIGN_SPEC.md, DECISIONS.md D2.1).
+  After changing colours, re-check contrast: text pairs need 4.5:1, borders 3:1.
+  Each token becomes Tailwind classes, e.g. --color-primary -> bg-primary, text-primary, border-primary.
+  ===================================================================================
 */
 @theme {
+  /* Main brand colour: primary buttons, selected options, links */
   --color-primary: #3e5c76;
   --color-primary-hover: #2f4a62;
+  /* Text and icons placed on top of primary or primary-hover */
+  --color-on-primary: #ffffff;
+  /* Light tint for selected cards, info panels and chips, with its readable text colour */
   --color-primary-soft: #e4ebf2;
   --color-primary-soft-ink: #263b4d;
+  /* Page background and white surfaces (cards, inputs) */
   --color-page: #f4f6f9;
   --color-surface: #ffffff;
+  /* Main text and secondary (hint) text */
   --color-ink: #1e2833;
   --color-ink-muted: #4a5866;
+  /* Borders that must be visible (buttons, inputs, cards) and decorative divider lines */
   --color-control-border: #7f92a5;
   --color-divider: #d5dde5;
+  /* The one warm accent, used only for the "Your turn" cue and warnings, with its text colour */
   --color-turn: #e9ae88;
   --color-turn-ink: #4d2a14;
 
+  /* Font used everywhere */
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
 }
 

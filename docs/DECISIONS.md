@@ -174,6 +174,12 @@ Organised by phase. Each decision lists the options considered (always including
 - **Chosen:** lucide-react (open-source icon set, MIT licence). Every icon is decorative (`aria-hidden`) and sits next to a text label (UR6).
 - **Options considered:** hand-drawn SVG icons (rejected: slower, inconsistent); emoji (rejected: render differently per device and are often read aloud oddly by screen readers).
 
+### D2.9 One file for the whole colour theme
+- **Chosen (requested by the user):** every colour is a token in the THEME block at the top of `src/index.css`; components use only token classes (`bg-primary`, `text-on-primary`, `border-control-border`...). The logo is an inline SVG (`LogoMark.jsx`) filled with the tokens, and the browser-tab icon is generated from the same tokens at start-up (`src/theme/applyThemedFavicon.js`), so `public/favicon.svg` was removed. A new token `--color-on-primary` replaced Tailwind's built-in `text-white`.
+- **Verified:** overriding the tokens with the teal theme in the browser recoloured the logo, navigation, chips and avatars with no other change.
+- **Options considered:** a JavaScript theme object passed through React context (rejected: every component would need to read it; CSS variables already reach everything, including SVG art); Tailwind's default palette classes such as `bg-blue-700` (rejected: changing the theme would mean editing every component).
+- **Rule for later chunks:** scene art and new components must use `var(--color-...)` or token classes, never hex values.
+
 ### D2.8 Touch target check
 - An automated check (Playwright) measured every visible button, link and input on W01 and W02. Three were under 44 px tall (student-name links, the logo link, the breadcrumb link). The name links were removed (the "Open profile" button does the same job) and the other two were enlarged to 44 px. Only the hidden "Skip to main content" link remains small, which is expected until it receives keyboard focus.
 
