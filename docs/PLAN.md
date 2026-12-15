@@ -1,0 +1,39 @@
+# Plan
+
+Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in progress, `[x]` done.
+
+## Phase 0: Project setup and context docs
+- [x] Decide prototype technology (React + Vite + Tailwind, hosted on Vercel)
+- [x] Decide evaluation approach (expert-based, option 3)
+- [x] Create GitHub repos: `HuMzAHCodes/GenRole` (public, app + public docs) and `HuMzAHCodes/GenRole_Docs` (private, `docs/private/`)
+- [x] Write public and private docs
+- [ ] User connects both folders to GitHub and pushes (commands in `private/RESUME_HERE.md`)
+
+## Phase 1: Navigation design and low-fidelity wireframes (Task 1)
+- [ ] Navigation map (Students / Create / Reports + child session)
+- [ ] Interaction flow diagrams for T1, T2, T3
+- [ ] Low-fidelity greyscale wireframes (about 14 screens), exported as images to `docs/figures/wireframes/`
+- [ ] Justification of the prototyping technique (`DECISIONS.md` Phase 1)
+
+## Phase 2: Interactive prototype v1 (Task 2)
+- [ ] Scaffold Vite + React + Tailwind project; design tokens; shared state with localStorage
+- [ ] Mock data: students, skills, generated scenes, scripts
+- [ ] Scene art: own SVG illustrations (cartoon and sketch versions) + free-licence photos for "Real photo"
+- [ ] Teacher screens: student list, Comfort Profile, 4-step wizard (skills, scenes, generating, script editor), approved screen, session report
+- [ ] Child screens: mode picker, role play (Dialogue, Echo, Character, Exploration), Comfort Bar, break screen, Like / Not for me, check-in, reward
+- [ ] "Before vs After" comparison page (paper screenshots vs new screens)
+- [ ] Accessibility pass: contrast, target sizes, labels, focus states, reduced motion
+- [ ] User deploys v1 to Vercel; keep a `v1` branch with its own preview URL
+
+## Phase 3: Expert usability evaluation and v2 (Task 3)
+- [ ] Evaluation kit: heuristic evaluation sheet + cognitive walkthrough sheet for T1-T3
+- [ ] All 5 members evaluate v1 independently and return sheets
+- [ ] Merge findings, severity, number of evaluators per problem (`EVALUATION.md`)
+- [ ] Choose and implement at least 2 (aim 3) improvements on `main` (v2)
+- [ ] Before/after screenshots for each improvement
+
+## Phase 4: Report and presentation
+- [ ] Report in the Milestone 1 template (cover, Times New Roman, page border), all 9 checklist items in `M2_BRIEF.md`
+- [ ] Humanizer pass over the report text
+- [ ] Save .docx and .pdf to the CEA folder
+- [ ] Optional demo slides; freeze a stable deployment before the demo
