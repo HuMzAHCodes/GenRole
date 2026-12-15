@@ -10,10 +10,11 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [ ] User connects both folders to GitHub and pushes (commands in `private/RESUME_HERE.md`)
 
 ## Phase 1: Navigation design and low-fidelity wireframes (Task 1)
-- [ ] Navigation map (Students / Create / Reports + child session)
-- [ ] Interaction flow diagrams for T1, T2, T3
-- [ ] Low-fidelity greyscale wireframes (about 14 screens), exported as images to `docs/figures/wireframes/`
-- [ ] Justification of the prototyping technique (`DECISIONS.md` Phase 1)
+- [x] Navigation map (D01)
+- [x] Interaction flow diagrams for T1, T2, T3 (D02-D04)
+- [x] Low-fidelity greyscale wireframes W01-W15 (SVG + PNG in `docs/figures/wireframes/`)
+- [x] Justification of the prototyping technique (`DECISIONS.md` D1.1)
+- [ ] User pastes all SVGs into one Figma file ("GenRole+ Wireframes") and saves the share link in `private/RESUME_HERE.md`
 
 ## Phase 2: Interactive prototype v1 (Task 2)
 - [ ] Scaffold Vite + React + Tailwind project; design tokens; shared state with localStorage

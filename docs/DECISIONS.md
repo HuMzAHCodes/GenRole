@@ -107,10 +107,33 @@ Organised by phase. Each decision lists the options considered (always including
 
 ## Phase 1 · Navigation design and wireframes
 
-### D1.1 Prototyping technique for initial design (planned)
-- **Planned:** digital low-fidelity greyscale wireframes (boxes, labels, no colour), exported as images.
-- **Options to weigh in the report:** paper sketches (fastest, but hard to keep consistent and share), Balsamiq / Figma wireframe kits (industry standard for low-fi), digital low-fi wireframes.
-- **Reason:** quick and cheap to change, keeps attention on layout and flow before visual design, easy to place in the report next to the final screens.
+### D1.1 Prototyping technique for the initial design
+- **Chosen:** digital low-fidelity wireframes (greyscale boxes, labels and placeholder images, no colour), drawn as SVG files and imported into Figma as editable layers; PNG copies for the report.
+- **Options considered:**
+  - Paper sketches. Rejected: fastest to start, but hard to keep 15 screens consistent, hard to edit after feedback and to share.
+  - Wireframes drawn in Figma by the assistant through the Figma connector (industry-standard tool). Rejected: the account is on the free Starter plan with a View seat, which allows only about 6 connector calls a month; 15 screens and 4 diagrams need far more.
+  - Balsamiq or a Figma wireframe kit drawn by hand by the group (industry standard for low-fi). Rejected: takes the group many hours for 15 screens under a 6-day deadline.
+  - Generated SVG wireframes imported into Figma. Chosen: consistent and quick, still produce a real Figma file with named layers that members can edit and share, and the scripts can regenerate a screen in seconds after a design change.
+- **Why low fidelity at this stage:** cheap to change, keeps attention on layout, grouping and flow instead of colour and style, and suits a quick check against the Milestone 1 tasks before building the high-fidelity React version.
+
+### D1.2 Frame size
+- **Chosen:** every screen at 1280 x 800 (tablet landscape).
+- **Reason:** the child uses the role play on a tablet with the teacher; the teacher screens also fit a laptop. One size keeps the set consistent.
+- **Alternatives:** separate desktop (1440 x 900) and tablet sizes. Rejected: double the work, and the teacher app layout works at 1280 wide.
+
+### D1.3 Navigation structure
+- **Chosen:** three teacher sections (Students, Create, Reports), each at most one level deep; a linear 4-step wizard for creation; a separate full-screen child session with no teacher navigation; a Before vs After page reachable for the demo.
+- **Options considered:**
+  - Single long page with everything. Rejected: overloads beginners and mixes the child's and teacher's screens.
+  - Deep menus (e.g. Students > Ahmed > Role plays > Canteen > Settings). Rejected: breaks the "wide and shallow" rule adopted in Milestone 1 and hides the Comfort Profile.
+  - Child session inside the teacher layout. Rejected: the child could tap into teacher settings; a separate full-screen session acts as a constraint (Norman) and keeps the screen calm.
+- **Links added between sections:** "Create role play" on a student card jumps to wizard step 1 with that child chosen; "Update Comfort Profile" on the session report jumps to W02; "Start session" on the approved screen opens the child session.
+
+### D1.4 Screen content decisions made while wireframing
+- Skill cards were widened (300 px) so the longest skill name, "Express own requests and needs", fits with its tick mark.
+- Comfort Bar toggles show their current state in the label ("Sound: Off", "Motion: Still") so the state is visible without colour.
+- The break overlay offers "I'm ready" as the main action, plus "Keep sound off" and "End session".
+- The session report suggests a Comfort Profile change based on where the break happened, instead of changing it automatically (teacher stays in control).
 
 ---
 

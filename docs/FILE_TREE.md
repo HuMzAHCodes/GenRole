@@ -27,7 +27,11 @@ genrole-plus/
 │       └── compare/           before vs after page
 └── docs/
     ├── README.md and public docs
-    ├── figures/               navigation map, flow diagrams, wireframes, screenshots
+    ├── figures/
+    │   ├── README.md          index of figures + Figma import steps
+    │   ├── wireframes/        W01-W15 (.svg for Figma, .png for the report)
+    │   ├── diagrams/          D01 navigation map, D02-D04 task flows
+    │   └── _source/           Python scripts that generate the SVGs
     └── private/               separate private repo (GenRole_Docs), ignored here
 ```
 

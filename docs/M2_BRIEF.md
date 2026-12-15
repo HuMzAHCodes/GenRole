@@ -45,8 +45,8 @@ Also compare the new interface with the existing system in the paper, showing ho
 
 | # | Item | Where it comes from | Status |
 |---|---|---|---|
-| 1 | Navigation structure and interaction flows | `DESIGN_SPEC.md`, diagrams in `docs/figures/` | Not started |
-| 2 | Initial wireframes and justification of the prototyping technique | `docs/figures/wireframes/`, `DECISIONS.md` Phase 1 | Not started |
+| 1 | Navigation structure and interaction flows | `docs/figures/diagrams/` D01-D04, `DESIGN_SPEC.md` | Done (Figma link pending) |
+| 2 | Initial wireframes and justification of the prototyping technique | `docs/figures/wireframes/` W01-W15, `DECISIONS.md` D1.1 | Done (Figma link pending) |
 | 3 | Final high-fidelity prototype screenshots and an accessible link | Vercel deployment of v2 | Not started |
 | 4 | Evidence of the Milestone 1 principles, rules and patterns | Annotated screenshots, traceability table in `DESIGN_SPEC.md` | Not started |
 | 5 | Comparison of the existing system and GenRole+ | Paper screenshots (U1-U10) vs new screens; in-app "Before vs After" page | Not started |

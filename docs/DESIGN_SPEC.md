@@ -36,6 +36,10 @@ Wide and shallow: three teacher sections, each at most one level deep; the wizar
 - **T2 Create role play:** Create → Step 1 pick child, search skill, pick card → Step 2 type scene description (examples shown) → Generate → Step 3 progress "Creating scene 2 of 4..." → Step 4 scene cards → tap a line, edit or regenerate → Preview (child view, uses the child's Comfort Profile) → Approve → Approved screen with "Start session".
 - **T3 Session and report:** Start session → mode picker (recommended mode highlighted) → role play → Comfort Bar: Pause / Sound / Motion, or "I need a break" → break overlay → Resume → "Your turn" cue → Like / Not for me → last scene → check-in (4 faces) → reward → teacher opens Reports → session report shows the break at its scene → "Update Comfort Profile".
 
+## Wireframes and diagrams
+
+Low-fidelity wireframes W01-W15 and diagrams D01-D04 are in `docs/figures/` (index in `docs/figures/README.md`). Screen numbers below match the wireframe IDs (screen 1 = W01, and so on; role play Dialogue = W09, Exploration = W10, break = W11, check-in = W12, reward = W13, report = W14, Before vs After = W15). Screen 8 (mode picker) = W08; screen 7 (approved) = W07.
+
 ## Screens (v1)
 
 | # | Screen | Main components | Requirements |
