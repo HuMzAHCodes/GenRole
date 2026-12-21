@@ -1,6 +1,6 @@
 // Left column of the student profile (W02): who the child is, notes and past role plays.
 import { Link } from "react-router-dom";
-import { FileText, Play, Sparkles } from "lucide-react";
+import { FileText, Play } from "lucide-react";
 import Card from "../common/Card";
 import Button from "../common/Button";
 import InitialsAvatar from "../common/InitialsAvatar";
@@ -59,7 +59,7 @@ export default function StudentProfileSummary({ student, pastRolePlays }) {
       </div>
 
       <div className="mt-auto flex flex-col gap-3">
-        <Button to={`/create?student=${student.id}`} variant="primary" icon={Sparkles}>
+        <Button to={`/create?student=${student.id}`} variant="primary">
           Create role play
         </Button>
         <Button to={`/reports?student=${student.id}`} icon={FileText}>

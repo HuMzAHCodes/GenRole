@@ -131,9 +131,9 @@ HEURISTICS = [
 ]
 
 SCREENS = [
-    ("W01", "Students", "Open the app, or click 'Students' in the top bar", "/students"),
+    ("W01", "Students", "Open the app, or click 'Students' in the navigation on the left", "/students"),
     ("W02", "Student profile and Comfort Profile", "Students > 'Open profile' on any card", "/students/ahmed"),
-    ("W03", "Create step 1: Choose skill", "'Create role play' on a student card, or 'Create' in the top bar", "/create/skill"),
+    ("W03", "Create step 1: Choose skill", "'Create role play' on a student card, or 'Create' in the navigation on the left", "/create/skill"),
     ("W04", "Create step 2: Describe scenes", "Step 1 > 'Next: describe scenes'", "/create/scenes"),
     ("W05", "Create step 3: Generating", "Step 2 > 'Generate' (lasts about 4 seconds; 'Cancel' returns to step 2 so you can watch it again)", "/create/generating"),
     ("W06", "Create step 4: Review script", "Opens by itself after generating", "/create/script"),
@@ -144,10 +144,10 @@ SCREENS = [
     ("W11", "Break and pause screen", "In a role play: 'I need a break' or 'Pause' (try once with Sound on and once with Sound off)", "Overlay on the role play"),
     ("W12", "Feelings check-in", "Last scene > 'Finish'", "/session/.../check-in"),
     ("W13", "Reward", "Check-in > pick a face or 'Skip'", "/session/.../reward"),
-    ("W14", "Session reports list and session report", "'Reports' in the top bar > open a session (look at Ahmed 8 Dec and Zainab 11 Dec)", "/reports and /reports/demo-ahmed-1"),
-    ("W15", "Before vs After", "'Before vs After' at the top right", "/compare"),
+    ("W14", "Session reports list and session report", "'Reports' in the navigation on the left > open a session (look at Ahmed 8 Dec and Zainab 11 Dec)", "/reports and /reports/demo-ahmed-1"),
+    ("W15", "Before vs After", "'Before vs After' at the bottom of the navigation on the left", "/compare"),
     ("D1", "Add student dialog", "Students > 'Add student' (also try saving with an empty name)", "Dialog"),
-    ("D2", "Leave without saving dialog", "Change a Comfort Profile setting, then click 'Students' in the top bar", "Dialog"),
+    ("D2", "Leave without saving dialog", "Change a Comfort Profile setting, then click 'Students' in the navigation on the left", "Dialog"),
     ("D3", "Add your own skill dialog", "Create step 1 > 'Add your own skill'", "Dialog"),
     ("D4", "End this session dialog", "In a role play: 'Exit session'", "Dialog"),
     ("D5", "Page not found", "Type a wrong address, for example localhost:5173/abc", "/abc"),
@@ -171,7 +171,7 @@ WALKTHROUGH_TASKS = [
             ("W02", "Under Visual style, click 'Real photo'.", "Real photo is selected; the preview shows a photo."),
             ("W02", "Under Text size, click 'Large'.", "Large is selected; the preview text gets bigger."),
             ("W02", "Click 'Save'.", "Message 'Comfort Profile saved'; the unsaved-changes line disappears."),
-            ("W01", "Click 'Students' in the top bar and look at Bilal's card.", "Bilal's card shows 'Sound: Low', 'Motion: Still', 'Real photo' and 'Large text'."),
+            ("W01", "Click 'Students' in the navigation on the left and look at Bilal's card.", "Bilal's card shows 'Sound: Low', 'Motion: Still', 'Real photo' and 'Large text'."),
         ],
     },
     {
@@ -182,8 +182,8 @@ WALKTHROUGH_TASKS = [
         "goal": "Make a role play for Ahmed to practise 'Express own requests and needs' in the school canteen at lunch time, with a train sticker as the reward. Change the formal line 'Might I request a glass of water?' to 'Can I have water, please?' and approve the script.",
         "success": "Approved script in 10 minutes or less with at most one error (Milestone 1, task T2 and UR4).",
         "steps": [
-            ("W01", "On Ahmed's card, click 'Create role play'.", "Create step 1 opens: step bar shows 'Step 1 of 4'; the Child box already shows 'Ahmed, 10'."),
-            ("W03", "Type 'needs' in the 'Search skills' box.", "Only 'Express own requests and needs' is left; the line under the box says '1 skills shown'."),
+            ("W01", "On Ahmed's card, click 'Create role play'.", "Create step 1 opens: 'Step 1 of 4' beside the title; the Child box already shows 'Ahmed, 10'; 'Suggested: Ahmed's goal' under the Child box offers 'Express own requests and needs'; the group list on the left starts on Basic Communication."),
+            ("W03", "Type 'needs' in the 'Search skills' box.", "Only 'Express own requests and needs' is left; the line under the box says '1 skill shown'."),
             ("W03", "Click the 'Express own requests and needs' card.", "The card is marked as selected."),
             ("W03", "Click 'Next: describe scenes'.", "Step 2 opens ('Step 2 of 4') and shows 'Skill: Express own requests and needs for Ahmed'; Ahmed's comfort settings are shown on the right."),
             ("W04", "Click the example 'School canteen, lunch time' (or type it in 'Where does it happen?').", "The place box is filled; Character 1 suggests 'Canteen staff'."),
@@ -201,7 +201,7 @@ WALKTHROUGH_TASKS = [
         "sheet": "CW_T3",
         "title": "Task T3: Run a session and review feedback",
         "persona": "Steps 1 to 10: Ahmed (child) with Sana beside him in the lesson. Steps 11 to 15: Sana the next day.",
-        "start": "Continue after T2 (do not reset). Click 'Students' in the top bar first.",
+        "start": "Continue after T2 (do not reset). Click 'Students' in the navigation on the left first.",
         "goal": "Run the canteen role play with Ahmed in his recommended mode. His profile still has sound on Low. In Scene 2 the canteen sound is too much and Ahmed covers his ears, so he takes a break and the lesson goes on with sound off. Finish with the check-in. The next day, find the scene where Ahmed needed a break in the session report and save the suggested change to his Comfort Profile.",
         "success": "Break or pause reached in one tap; teacher finds the scene with the break without help (Milestone 1, task T3).",
         "steps": [
@@ -215,7 +215,7 @@ WALKTHROUGH_TASKS = [
             ("W09", "Keep clicking 'Next line' / 'Next scene' until the button says 'Finish', then click 'Finish'.", "The check-in screen opens: 'How did you feel?' with four faces."),
             ("W12", "Ahmed taps the 'Happy' face.", "The reward screen opens: 'Well done, Ahmed!' with the train sticker."),
             ("W13", "Click 'Finish'.", "Back on the Students page with the message 'Session saved. You can see it in Reports.'"),
-            ("W01", "(Next day, Sana.) Click 'Reports' in the top bar.", "Session reports list, newest first, with a filter by child."),
+            ("W01", "(Next day, Sana.) Click 'Reports' in the navigation on the left.", "Session reports list, newest first, with a filter by child."),
             ("W14", "Click today's session 'Ahmed: (today's date) - School canteen, lunch time: ...'.", "The session report opens with tiles for duration, breaks, liked scenes and check-in."),
             ("W14", "Find the scene where Ahmed needed a break.", "Scene 2 is outlined and labelled 'Needed a rest', with 'Break at m:ss (\"I need a break\") while sound was on, back after m:ss with sound off'."),
             ("W14", "Read the Suggestion panel and click 'Update Comfort Profile'.", "The panel says Ahmed needed a break in Scene 2 while sound was on and offers to save 'Sound: Off'; after the click, the message 'Ahmed's Comfort Profile updated: Sound: Off' appears and the panel says his profile already has these settings."),

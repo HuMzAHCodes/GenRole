@@ -4,31 +4,31 @@
   ===================================================================================
   THEME: the only place colours are defined. Change a value here and the whole app
   (buttons, cards, text, logo, browser-tab icon, scene art) follows.
-  Current theme: "Dusty blue" (docs/DESIGN_SPEC.md, DECISIONS.md D2.1).
+  Current theme: "Forest green and ivory" (docs/DESIGN_SPEC.md, DECISIONS.md D3.7; replaced "Dusty blue", D2.1).
   After changing colours, re-check contrast: text pairs need 4.5:1, borders 3:1.
   Each token becomes Tailwind classes, e.g. --color-primary -> bg-primary, text-primary, border-primary.
   ===================================================================================
 */
 @theme {
   /* Main brand colour: primary buttons, selected options, links */
-  --color-primary: #3e5c76;
-  --color-primary-hover: #2f4a62;
+  --color-primary: #1f4d2b;
+  --color-primary-hover: #163820;
   /* Text and icons placed on top of primary or primary-hover */
   --color-on-primary: #ffffff;
   /* Light tint for selected cards, info panels and chips, with its readable text colour */
-  --color-primary-soft: #e4ebf2;
-  --color-primary-soft-ink: #263b4d;
-  /* Page background and white surfaces (cards, inputs) */
-  --color-page: #f4f6f9;
+  --color-primary-soft: #e6efe6;
+  --color-primary-soft-ink: #163820;
+  /* Page background (ivory) and white surfaces (cards, inputs) */
+  --color-page: #fbf7ea;
   --color-surface: #ffffff;
   /* Main text and secondary (hint) text */
-  --color-ink: #1e2833;
-  --color-ink-muted: #4a5866;
+  --color-ink: #1b1f1c;
+  --color-ink-muted: #4f544f;
   /* Borders that must be visible (buttons, inputs, cards) and decorative divider lines */
-  --color-control-border: #7f92a5;
-  --color-divider: #d5dde5;
+  --color-control-border: #6e7f70;
+  --color-divider: #deddd3;
   /* The one warm accent, used only for the "Your turn" cue and warnings, with its text colour */
-  --color-turn: #e9ae88;
+  --color-turn: #e5a982;
   --color-turn-ink: #4d2a14;
 
   /* Font used everywhere */
@@ -39,6 +39,15 @@
   html {
     background-color: var(--color-page);
     color: var(--color-ink);
+  }
+
+  /* Keeps focused fields and jump targets below the sticky top navigation (WCAG 2.4.11).
+     The top navigation is sticky only on tablets (md, 48rem, up to lg, 64rem); laptops use the
+     side navigation, which never covers the page. */
+  @media (48rem <= width < 64rem) {
+    html {
+      scroll-padding-top: 7.5rem;
+    }
   }
 
   body {

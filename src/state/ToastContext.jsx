@@ -26,7 +26,7 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={contextValue}>
       {children}
       {/* Live region so screen readers announce the message too. */}
-      <div aria-live="polite" className="pointer-events-none fixed top-20 right-6 z-50">
+      <div aria-live="polite" className="pointer-events-none fixed top-20 right-6 z-50 lg:top-6">
         {currentToast && <Toast key={currentToast.key} message={currentToast.message} />}
       </div>
     </ToastContext.Provider>

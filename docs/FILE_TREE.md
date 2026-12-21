@@ -51,11 +51,13 @@ genrole-plus/
 │   ├── hooks/useAmbientSound.js plays the hum only while sound is on and nothing is paused
 │   ├── components/
 │   │   ├── common/            Button, Card, Chip, InitialsAvatar, LogoMark, ModalDialog, PageHeader,
-│   │   │                      SearchInput, SegmentedControl (radio group), TextField, Toast
-│   │   ├── layout/            TeacherLayout (skip link, nav, footer with reset), TopNavigation
+│   │   │                      SearchInput, SegmentedControl (radio group), SelectMenu (themed drop-down),
+│   │   │                      TextField, Toast
+│   │   ├── layout/            TeacherLayout (skip link, nav, footer with reset), SideNavigation (laptops),
+│   │   │                      TopNavigation (phones and tablets), navigationSections (shared section list)
 │   │   ├── teacher/           StudentCard, AddStudentDialog, StudentProfileSummary,
 │   │   │                      ComfortProfileForm, ComfortPreview
-│   │   ├── wizard/            StepBar, WizardFooter, ChildSelect, FilterChips, SkillCard, AddOwnSkillDialog,
+│   │   ├── wizard/            StepBar, WizardFooter, ChildSelect, FilterChips (report list), SkillGroupTabs, SkillCard, AddOwnSkillDialog,
 │   │   │                      NumberStepper, ComfortSummaryPanel, GenerationProgress, SceneCard,
 │   │   │                      ScriptLine, ChildViewPreview
 │   │   ├── session/           SessionHeader, SceneCounter, ModeCard, ComfortBar, SpeechBubble, TurnCue,

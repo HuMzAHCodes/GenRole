@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 
 export default function WizardFooter({ backLabel = "Back", onBack, nextLabel, nextIcon, onNext, nextVariant = "primary", children }) {
   return (
-    <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-divider pt-5">
+    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-divider pt-5">
       {onBack && (
         <Button icon={ArrowLeft} onClick={onBack}>
           {backLabel}

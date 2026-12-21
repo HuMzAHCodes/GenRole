@@ -1,18 +1,15 @@
-// Teacher top navigation: three sections, active one underlined and marked for screen readers
-// (four golden rules of navigation: "Where am I?", "What can I do?").
+// Teacher top navigation for phones and tablets: three sections, active one underlined and marked
+// for screen readers (four golden rules of navigation: "Where am I?", "What can I do?").
+// Laptops use SideNavigation instead (D3.8). On tablets it stays at the top while the page
+// scrolls; on phones it wraps to three rows, so it scrolls away instead of covering the screen.
 import { Link, NavLink } from "react-router-dom";
 import { Columns2, UserRound } from "lucide-react";
 import LogoMark from "../common/LogoMark";
-
-const SECTIONS = [
-  { label: "Students", to: "/students" },
-  { label: "Create", to: "/create" },
-  { label: "Reports", to: "/reports" },
-];
+import { TEACHER_SECTIONS } from "./navigationSections";
 
 export default function TopNavigation() {
   return (
-    <header className="border-b border-divider bg-surface">
+    <header className="top-0 z-40 border-b border-divider bg-surface md:sticky lg:hidden">
       <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6">
         <Link to="/students" className="flex min-h-11 items-center gap-3 text-xl font-bold text-ink">
           <LogoMark />
@@ -20,7 +17,7 @@ export default function TopNavigation() {
         </Link>
 
         <nav aria-label="Main sections" className="flex gap-2">
-          {SECTIONS.map((section) => (
+          {TEACHER_SECTIONS.map((section) => (
             <NavLink
               key={section.to}
               to={section.to}

@@ -1,14 +1,12 @@
 // Wizard progress indicator (FR9): four numbered steps, the current one marked for screen readers.
+// The "Step X of 4" text sits beside the page title (CreateLayout).
 import { Check } from "lucide-react";
 import { WIZARD_STEPS } from "../../data/wizard";
 
 
 export default function StepBar({ currentStep }) {
   return (
-    <nav aria-label="Create role play progress" className="mb-8">
-      <p className="mb-3 text-right text-base font-bold text-ink-muted">
-        Step {currentStep} of {WIZARD_STEPS.length}
-      </p>
+    <nav aria-label="Create role play progress" className="mb-6">
       <ol className="grid grid-cols-4 gap-2">
         {WIZARD_STEPS.map((stepLabel, stepIndex) => {
           const stepNumber = stepIndex + 1;

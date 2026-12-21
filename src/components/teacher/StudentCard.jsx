@@ -1,5 +1,4 @@
 // One child on the Students page (W01): name, age, goal, comfort summary and the two main actions.
-import { Sparkles } from "lucide-react";
 import Card from "../common/Card";
 import Chip from "../common/Chip";
 import Button from "../common/Button";
@@ -38,12 +37,7 @@ export default function StudentCard({ student }) {
         <Button to={`/students/${student.id}`} aria-label={`Open profile for ${student.name}`}>
           Open profile
         </Button>
-        <Button
-          to={`/create?student=${student.id}`}
-          variant="primary"
-          icon={Sparkles}
-          aria-label={`Create role play for ${student.name}`}
-        >
+        <Button to={`/create?student=${student.id}`} variant="primary" aria-label={`Create role play for ${student.name}`}>
           Create role play
         </Button>
       </div>

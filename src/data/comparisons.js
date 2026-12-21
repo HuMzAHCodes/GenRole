@@ -53,8 +53,12 @@ export const COMPARISONS = [
     },
     after: {
       image: "/compare/after/u2.jpg",
-      alt: "GenRole+ step 1 with search, group filters and large skill cards; the chosen card is highlighted.",
-      fixes: ["Large skill cards in the paper's six groups, with search and group filters.", '"Add your own skill" is a visible card in the list.'],
+      alt: "GenRole+ step 1 with the six skill groups listed on the left, the chosen group's five large skill cards, a search box, an Add your own skill button and a suggestion from the child's goal; the chosen card is highlighted.",
+      fixes: [
+        "Large skill cards in the paper's six groups: every group name stays visible and five cards are shown at a time.",
+        "Search across all skills, and a one-click suggestion from the child's goal.",
+        '"Add your own skill" is a visible button beside the search.',
+      ],
       route: "/create?student=ahmed",
     },
     requirements: ["FR7"],

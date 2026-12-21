@@ -5,7 +5,7 @@ Planned design for GenRole+ v1. Update this file when the design changes and rec
 ## Navigation map
 
 ```
-Teacher app (top navigation: Students | Create | Reports)
+Teacher app (side navigation on laptops, top navigation on phones and tablets: Students | Create | Reports; D3.8)
 ├── Students
 │   ├── Student list                      /students
 │   └── Student profile + Comfort Profile /students/:studentId
@@ -46,7 +46,7 @@ Low-fidelity wireframes W01-W15 and diagrams D01-D04 are in `docs/figures/` (ind
 |---|---|---|---|
 | 1 | Student list | Student cards (photo, name, goal), search | FR6 |
 | 2 | Student profile + Comfort Profile | Segmented controls for sound, motion, visual style, text size; Calm preset button; Save | FR1 |
-| 3 | Wizard step 1: skill | Step bar, child picker, search, skill cards in 6 groups, "Add your own skill" | FR7, FR9 |
+| 3 | Wizard step 1: skill | Step bar, child picker, search with "Add your own skill" beside it, "Suggested: (child)'s goal" card under the child picker, group list on the left with one group's 5 skill cards on the right; while searching, matches from all groups (D3.9, D3.10) | FR7, FR9 |
 | 4 | Wizard step 2: scenes | Scene description inputs with examples, character names, number of scenes | FR9 |
 | 5 | Wizard step 3: generating | Progress bar and messages | FR9 |
 | 6 | Wizard step 4: script editor | Scene cards, inline edit, regenerate line, undo, preview drawer | FR8 |
@@ -60,21 +60,23 @@ Low-fidelity wireframes W01-W15 and diagrams D01-D04 are in `docs/figures/` (ind
 | 14 | Report list + session report | Timeline of events per scene, check-in result, "Update Comfort Profile" | FR5 |
 | 15 | Before vs After | Paper screenshot vs new screen per problem U1-U10 | Comparison item |
 
-## Design tokens: "Dusty blue" theme (chosen 16 Dec 2026)
+## Design tokens: "Forest green and ivory" theme (chosen 21 Dec 2026, D3.7; replaced "Dusty blue" of 16 Dec)
 
 | Token | Hex | Use | Contrast checked |
 |---|---|---|---|
-| `primary` | #3E5C76 | Main buttons, selected states, links, "I need a break" | white text 7.01:1; as text on page 6.47:1 |
-| `primary-hover` | #2F4A62 | Hover / pressed primary | white text 9.22:1 |
-| `primary-soft` | #E4EBF2 | Selected card background, info panels | text #263B4D on it 9.62:1 |
-| `page` | #F4F6F9 | App background | |
-| `surface` | #FFFFFF | Cards, panels, inputs | |
-| `text` | #1E2833 | Body and headings | 13.79:1 on page, 14.93:1 on surface |
-| `text-muted` | #4A5866 | Hints, captions, secondary text | 6.74:1 on page, 7.29:1 on surface |
-| `control-border` | #7F92A5 | Borders of buttons, inputs, cards that must be seen | 3.20:1 on white (meets WCAG 1.4.11 non-text 3:1) |
-| `divider` | #D5DDE5 | Decorative lines only | not relied on |
-| `turn-accent` | #E9AE88 | "Your turn" cue only (the one warm accent) | text #4D2A14 on it 6.56:1 |
-| `turn-accent-text` | #4D2A14 | Text on the accent | |
+| `primary` | #1F4D2B | Main buttons, selected states, links, "I need a break" | white text 9.75:1; as text on page 9.09:1, on primary-soft 8.29:1 |
+| `primary-hover` | #163820 | Hover / pressed primary | white text 12.96:1 |
+| `on-primary` | #FFFFFF | Text and icons on primary | |
+| `primary-soft` | #E6EFE6 | Selected card background, info panels, chips | |
+| `primary-soft-ink` | #163820 | Text on primary-soft | 11.02:1 |
+| `page` | #FBF7EA | App background (ivory) | |
+| `surface` | #FFFFFF | Cards, panels, inputs, navigation | |
+| `ink` | #1B1F1C | Body and headings | 15.56:1 on page, 16.68:1 on surface |
+| `ink-muted` | #4F544F | Hints, captions, secondary text | 7.22:1 on page, 7.74:1 on surface, 6.58:1 on primary-soft |
+| `control-border` | #6E7F70 | Borders of buttons, inputs, cards that must be seen | 3.97:1 on page, 4.26:1 on white, 3.62:1 on primary-soft (WCAG 1.4.11 needs 3:1) |
+| `divider` | #DEDDD3 | Decorative lines only | not relied on |
+| `turn` | #E5A982 | "Your turn" cue only (the one warm accent) | 1.90:1 against the page, so it is never the only signal: the cue always carries the words |
+| `turn-ink` | #4D2A14 | Text on the accent, error messages | 6.23:1 on turn |
 
 Where the theme lives: all tokens are defined once in the THEME block of `src/index.css` (D2.9). `on-primary` (#FFFFFF) is the text colour on primary. To change the theme, edit only that block, then re-check contrast.
 
@@ -97,7 +99,7 @@ Rules:
 | FR4 | 9, 12 | `components/session/SceneReactionButtons.jsx`, `pages/child/CheckInPage.jsx`, `components/session/FeelingFace.jsx`, `data/checkInOptions.js` |
 | FR5 | 14 | `pages/teacher/reports/ReportListPage.jsx`, `SessionReportPage.jsx`, `components/report/*`, `data/sessionEvents.js`, `state/SessionRunProvider.jsx` |
 | FR6 | 1 | `pages/teacher/StudentListPage.jsx`, `components/teacher/StudentCard.jsx` |
-| FR7 | 3 | `pages/teacher/create/SkillStepPage.jsx`, `components/wizard/SkillCard.jsx`, `FilterChips.jsx`, `AddOwnSkillDialog.jsx`, `data/skills.js` |
+| FR7 | 3 | `pages/teacher/create/SkillStepPage.jsx`, `components/wizard/SkillCard.jsx`, `AddOwnSkillDialog.jsx`, `data/skills.js` |
 | FR8 | 6 | `pages/teacher/create/ScriptStepPage.jsx`, `components/wizard/SceneCard.jsx`, `ScriptLine.jsx`, `ChildViewPreview.jsx`, `data/mockGenerator.js` |
 | FR9 | 3-5 | `components/wizard/StepBar.jsx`, `GenerationProgress.jsx`, `pages/teacher/create/GeneratingStepPage.jsx` |
 | F6 (mode picker) | 8 | `pages/child/ModePickerPage.jsx`, `components/session/ModeCard.jsx`, `data/sessionModes.js` |
