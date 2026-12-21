@@ -31,6 +31,10 @@ Low-fidelity design artefacts for Milestone 2, Task 1. Every figure exists as an
 | D03 | `D03_flow_T2_create_roleplay` | Interaction flow for task T2 |
 | D04 | `D04_flow_T3_session_report` | Interaction flow for task T3 |
 
+## Evaluation kit (`evaluation-kit/`)
+
+`GenRolePlus_Evaluation_Kit.xlsx`: heuristic evaluation and cognitive walkthrough sheets for Task 3. Built by `_source/evaluation_kit.py`; see `evaluation-kit/README.md`.
+
 ## Figma file
 
 All wireframes and diagrams are in the Figma file "GenRole+ Wireframes":

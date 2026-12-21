@@ -15,6 +15,7 @@ These docs hold the full context of the GenRole+ project (CS-261 HCI, Complex En
 9. `EVALUATION.md`: the usability evaluation method, findings and the v1 to v2 improvements.
 10. `PHOTO_CREDITS.md`: where the scene photos come from (AI-generated, no real people).
 11. `ACCESSIBILITY.md`: accessibility checks (automated audit, keyboard, motion, sizes) and their results.
+12. `FUTURE.md`: why no outside users took part in Milestone 2, what that costs, and how teachers (and later children) could be included.
 
 ## Public and private docs
 

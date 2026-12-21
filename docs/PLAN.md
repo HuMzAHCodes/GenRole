@@ -24,10 +24,12 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [x] Child screens: mode picker, role play (Dialogue, Echo, Character, Exploration), Comfort Bar, break screen, Like / Not for me, check-in, reward (chunk C)
 - [x] "Before vs After" comparison page (paper screenshots vs new screens) (chunk D)
 - [x] Accessibility pass: contrast, target sizes, labels, focus states, reduced motion (chunk D, `ACCESSIBILITY.md`)
-- [ ] User deploys v1 to Vercel; keep a `v1` branch with its own preview URL
+- [x] Ahmed's demo sound set to Low so scenario 2 plays in full (D3.6; part of v1)
+- [ ] Freeze v1 as the `v1` branch before any v2 change (deployment moved to the end, see `DECISIONS.md` D3.1)
 
 ## Phase 3: Expert usability evaluation and v2 (Task 3)
-- [ ] Evaluation kit: heuristic evaluation sheet + cognitive walkthrough sheet for T1-T3
+- [x] Evaluation kit: heuristic evaluation sheet + cognitive walkthrough sheet for T1-T3 (`docs/figures/evaluation-kit/`)
+- [x] Decide on outside participants: none in Milestone 2 (D3.5, reasoning and later plan in `FUTURE.md`)
 - [ ] All 5 members evaluate v1 independently and return sheets
 - [ ] Merge findings, severity, number of evaluators per problem (`EVALUATION.md`)
 - [ ] Choose and implement at least 2 (aim 3) improvements on `main` (v2)
@@ -37,4 +39,5 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [ ] Report in the Milestone 1 template (cover, Times New Roman, page border), all 9 checklist items in `M2_BRIEF.md`
 - [ ] Humanizer pass over the report text
 - [ ] Save .docx and .pdf to the CEA folder
+- [ ] Deploy v2 (`main`) and v1 (`v1` branch) to Vercel; add the links to the README and the report
 - [ ] Optional demo slides; freeze a stable deployment before the demo

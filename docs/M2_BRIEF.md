@@ -50,7 +50,7 @@ Also compare the new interface with the existing system in the paper, showing ho
 | 3 | Final high-fidelity prototype screenshots and an accessible link | Vercel deployment of v2 | Not started |
 | 4 | Evidence of the Milestone 1 principles, rules and patterns | Annotated screenshots, traceability table in `DESIGN_SPEC.md`, `ACCESSIBILITY.md` | Traceability and accessibility checks done; report section to write |
 | 5 | Comparison of the existing system and GenRole+ | Paper screenshots (U1-U10) vs new screens; in-app "Before vs After" page | App page done (`/compare`); report section to write |
-| 6 | Usability evaluation techniques, justification and findings | `EVALUATION.md` | Not started |
+| 6 | Usability evaluation techniques, justification and findings | `EVALUATION.md`, `figures/evaluation-kit/` | Kit ready; sheets to be filled by E1-E5 |
 | 7 | Before-and-after comparisons of at least 2 improvements | v1 and v2 deployments, `EVALUATION.md` | Not started |
 | 8 | Individual contribution of each member | `private/CONTRIBUTIONS.md` | Not started |
 | 9 | Presentation and live demo | Slides (optional), stable deployment | Not started |

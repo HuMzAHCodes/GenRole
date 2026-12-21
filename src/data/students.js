@@ -1,5 +1,7 @@
 // Demo students used by the prototype. All names and details are fictional.
-// Ahmed matches the Milestone 1 secondary persona.
+// Ahmed matches the Milestone 1 secondary persona. His sound starts at "Low" so the Milestone 1
+// scenario 2 can be played in full: a break while sound is on, then "Update Comfort Profile" in
+// the session report saves "Sound: Off" (DECISIONS D3.6).
 
 export const INITIAL_STUDENTS = [
   {
@@ -8,7 +10,7 @@ export const INITIAL_STUDENTS = [
     age: 10,
     goal: "Express own requests and needs",
     notes: ["Covers his ears at loud sounds.", "Likes trains and real photos of places he knows."],
-    comfortProfile: { sound: "off", motion: "still", visualStyle: "real-photo", textSize: "large" },
+    comfortProfile: { sound: "low", motion: "still", visualStyle: "real-photo", textSize: "large" },
   },
   {
     id: "sara",
