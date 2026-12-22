@@ -25,7 +25,7 @@ import { useToast } from "../../state/useToast";
 import { RUN_STATUS } from "../../state/sessionRunReducer";
 import { useAmbientSound } from "../../hooks/useAmbientSound";
 import { buildExplorationHints, findSessionMode } from "../../data/sessionModes";
-import { SPEECH_TEXT_SIZE_PX } from "../../data/comfortOptions";
+import { MOTION_OPTIONS, SOUND_OPTIONS, SPEECH_TEXT_SIZE_PX, findOptionLabel } from "../../data/comfortOptions";
 
 export default function RolePlayPage() {
   const { run, runActions, rolePlay, student } = useSessionRun();
@@ -131,6 +131,8 @@ export default function RolePlayPage() {
       <ComfortBar
         isSoundOn={run.sound !== "off"}
         isMotionOn={run.motion !== "still"}
+        soundLabel={findOptionLabel(SOUND_OPTIONS, run.sound)}
+        motionLabel={findOptionLabel(MOTION_OPTIONS, run.motion)}
         onPause={() => runActions.startRest("pause")}
         onToggleSound={() => runActions.setSoundOn(run.sound === "off")}
         onToggleMotion={() => runActions.setMotionOn(run.motion === "still")}

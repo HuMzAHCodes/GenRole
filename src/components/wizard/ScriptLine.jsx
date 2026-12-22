@@ -1,5 +1,6 @@
 // One line of the script with in-place editing (FR8): Edit, New wording (regenerate) and Undo.
-// Enter saves an edit, Escape cancels it.
+// Enter saves an edit, Escape cancels it. While a line is open, its text is reported to the
+// script page (onOpenEditChange), so "Approve script" can save it instead of losing it (v2, F01).
 import { useEffect, useRef, useState } from "react";
 import { Pencil, RefreshCw, Undo2 } from "lucide-react";
 
@@ -17,15 +18,27 @@ function SmallActionButton({ icon: IconComponent, label, accessibleLabel, onClic
   );
 }
 
-export default function ScriptLine({ line, speakerName, isChildLine, onSaveEdit, onRegenerate, onUndo }) {
+export default function ScriptLine({ line, speakerName, isChildLine, onSaveEdit, onRegenerate, onUndo, onOpenEditChange }) {
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(line.text);
   const [errorMessage, setErrorMessage] = useState("");
   const inputRef = useRef(null);
+  // Kept in a ref so a new callback from the parent on every render does not re-run the effect.
+  const onOpenEditChangeRef = useRef(onOpenEditChange);
+  useEffect(() => {
+    onOpenEditChangeRef.current = onOpenEditChange;
+  });
 
   useEffect(() => {
     if (isEditing) inputRef.current?.focus();
   }, [isEditing]);
+
+  useEffect(() => {
+    onOpenEditChangeRef.current?.(isEditing ? editText : null);
+  }, [isEditing, editText]);
+
+  // A line that closes with its scene card is no longer open.
+  useEffect(() => () => onOpenEditChangeRef.current?.(null), []);
 
   function startEditing() {
     setEditText(line.text);

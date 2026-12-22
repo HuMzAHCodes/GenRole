@@ -27,6 +27,10 @@ def capture_all(base_url, label):
         page.screenshot(path=str(output_folder / f"{file_name}.png"), full_page=full_page)
         print(f"saved {file_name}")
 
+    def wait_for_toast_to_close(page):
+        # Confirmation toasts stay 3.5 s; screens that are not about that feedback are taken without one.
+        page.locator("div[aria-live='polite'].fixed").locator("*").first.wait_for(state="detached", timeout=6000)
+
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport=VIEWPORT)
@@ -58,11 +62,17 @@ def capture_all(base_url, label):
         page.get_by_role("button", name="Save and leave").click()
         page.get_by_role("heading", name="Students").wait_for()
         shot(page, "W01_students_after_T1")
+        wait_for_toast_to_close(page)
 
         # T2: create the canteen role play for Ahmed.
         page.get_by_role("link", name="Create role play for Ahmed").click()
         page.get_by_text("Step 1 of 4").wait_for()
-        shot(page, "W03_create_skill_empty")
+        shot(page, "W03_create_skill_start")
+        page.get_by_role("combobox", name="Child").click()
+        shot(page, "W03_child_dropdown_open")
+        page.keyboard.press("Escape")
+        page.get_by_role("tab").nth(2).click()
+        shot(page, "W03_create_skill_other_group")
         page.get_by_label("Search skills").fill("needs")
         page.get_by_role("button", name="Express own requests and needs").click()
         shot(page, "W03_create_skill_selected")
@@ -133,6 +143,7 @@ def capture_all(base_url, label):
         shot(page, "W13_reward")
         page.get_by_role("button", name="Finish").click()
         page.get_by_role("heading", name="Students").wait_for()
+        wait_for_toast_to_close(page)
 
         # T3 (teacher, next day): reports and the session report.
         page.get_by_role("navigation", name="Main sections").get_by_role("link", name="Reports").click()
@@ -165,6 +176,11 @@ def capture_all(base_url, label):
         page.set_viewport_size({"width": 390, "height": 844})
         page.goto(f"{base_url}/students")
         shot(page, "D6_phone_students")
+
+        # Tablet width (D7): top bar instead of the side navigation.
+        page.set_viewport_size({"width": 768, "height": 1024})
+        page.goto(f"{base_url}/students")
+        shot(page, "D7_tablet_students")
 
         browser.close()
 

@@ -27,19 +27,21 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [x] Ahmed's demo sound set to Low so scenario 2 plays in full (D3.6; part of v1)
 - [x] UI refresh before evaluation: theme, side navigation, simpler skill step, themed drop-down, new After pictures (D3.7-D3.11)
 - [x] Last UI change: teacher footer removed, "Reset demo data" moved into the navigation, kit wording updated (D3.12)
-- [~] Freeze v1 as the `v1` branch before any v2 change (`v1` = `711ebd1`; move it once more after the footer change, see `DECISIONS.md` D3.1)
+- [x] Freeze v1 as the `v1` branch before any v2 change (`v1` = `62b61c4`, frozen 22 Dec 2026, see `DECISIONS.md` D3.1)
+- [x] Report screenshots of v1: 33 PNGs in `docs/figures/screens-v1/` (`capture_report_screens.py`)
 
 ## Phase 3: Expert usability evaluation and v2 (Task 3)
 - [x] Evaluation kit: heuristic evaluation sheet + cognitive walkthrough sheet for T1-T3 (`docs/figures/evaluation-kit/`)
 - [x] Decide on outside participants: none in Milestone 2 (D3.5, reasoning and later plan in `FUTURE.md`)
-- [ ] All 5 members evaluate v1 independently and return sheets
-- [ ] Merge findings, severity, number of evaluators per problem (`EVALUATION.md`)
-- [ ] Choose and implement at least 2 (aim 3) improvements on `main` (v2)
-- [ ] Before/after screenshots for each improvement
+- [x] Inspection of v1, route B (D3.13): T1-T3 walkthroughs, 16 rules on every screen, automated checks; 12 findings proposed (`EVALUATION.md`, `docs/figures/findings-v1/`)
+- [x] Review of the 12 findings: all accepted at the proposed severity (22 Dec 2026), recorded in `EVALUATION.md`
+- [x] F02 re-review: description corrected and re-rated 3 to 1; accepted at 1 in the second review
+- [x] Four improvements on `main` (v2): I1-I4 for F01, F03, F04, F05 (D3.14)
+- [x] Before/after screenshots for each improvement (`findings-v1/`, `improvements-v2/`)
 
 ## Phase 4: Report and presentation
 - [ ] Report in the Milestone 1 template (cover, Times New Roman, page border), all 9 checklist items in `M2_BRIEF.md`
 - [ ] Humanizer pass over the report text
 - [ ] Save .docx and .pdf to the CEA folder
-- [~] Deploy v2 (`main`) and v1 (`v1` branch) to Vercel; add the links to the README and the report (`main` is connected to Vercel as `gen-role.vercel.app`; on 21 Dec the live link still served an older build after `711ebd1` was built, see D3.1)
+- [~] Deploy v2 (`main`) and v1 (`v1` branch) to Vercel; add the links to the README and the report (`main` is live at `gen-role.vercel.app` and serves `62b61c4` since 22 Dec)
 - [ ] Optional demo slides; freeze a stable deployment before the demo

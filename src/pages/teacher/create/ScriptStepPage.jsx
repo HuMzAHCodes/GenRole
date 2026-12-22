@@ -24,6 +24,9 @@ export default function ScriptStepPage() {
   const navigate = useNavigate();
   const rolePlay = draft.rolePlay;
   const [expandedSceneId, setExpandedSceneId] = useState(rolePlay?.scenes[0]?.id ?? null);
+  // Lines open for editing but not yet saved: { [lineId]: text } (v2, finding F01).
+  const [openEdits, setOpenEdits] = useState({});
+  const [approveError, setApproveError] = useState("");
 
   if (!rolePlay || !student) {
     return <Navigate to="/create/scenes" replace />;
@@ -38,11 +41,38 @@ export default function ScriptStepPage() {
     updateDraft({ rolePlay: { ...rolePlay, scenes: updatedScenes } });
   }
 
+  function handleOpenEditChange(lineId, openText) {
+    setApproveError("");
+    setOpenEdits((currentEdits) => {
+      if (openText === null) {
+        if (!(lineId in currentEdits)) return currentEdits;
+        const { [lineId]: _closedLine, ...stillOpen } = currentEdits;
+        return stillOpen;
+      }
+      return currentEdits[lineId] === openText ? currentEdits : { ...currentEdits, [lineId]: openText };
+    });
+  }
+
+  // A line still open when "Approve script" is clicked is saved with the approval, so typed words
+  // are never lost without a message. An open line with no words stops the approval instead.
   function handleApprove() {
-    actions.saveRolePlay(rolePlay);
-    showToast("Role play approved");
+    const openTexts = Object.values(openEdits);
+    if (openTexts.some((text) => !text.trim())) {
+      setApproveError("A line you are editing is empty. Type the words, or press Cancel on that line.");
+      return;
+    }
+    const approvedScenes = rolePlay.scenes.map((scene) => ({
+      ...scene,
+      lines: scene.lines.map((line) => {
+        const openText = openEdits[line.id]?.trim();
+        return openText && openText !== line.text ? editLineText(line, openText) : line;
+      }),
+    }));
+    const approvedRolePlay = { ...rolePlay, scenes: approvedScenes };
+    actions.saveRolePlay(approvedRolePlay);
+    showToast(openTexts.length > 0 ? "Role play approved. The line you were editing was saved too." : "Role play approved");
     // The approved page clears the draft once it is showing (see ApprovedPage).
-    navigate(`/create/approved/${rolePlay.id}`);
+    navigate(`/create/approved/${approvedRolePlay.id}`);
   }
 
   const previewScene = rolePlay.scenes.find((scene) => scene.id === expandedSceneId) ?? rolePlay.scenes[0];
@@ -63,11 +93,17 @@ export default function ScriptStepPage() {
               isExpanded={scene.id === expandedSceneId}
               onToggle={() => setExpandedSceneId(scene.id === expandedSceneId ? null : scene.id)}
               onLineChange={(lineId, changeType, newText) => changeLine(scene.id, lineId, changeType, newText)}
+              onOpenEditChange={handleOpenEditChange}
             />
           ))}
         </div>
         <ChildViewPreview scene={previewScene} characters={rolePlay.characters} comfortProfile={student.comfortProfile} />
       </div>
+      {approveError && (
+        <p role="alert" className="mt-6 rounded-lg bg-turn px-4 py-3 font-semibold text-turn-ink">
+          {approveError}
+        </p>
+      )}
       <WizardFooter onBack={() => navigate("/create/scenes")} nextLabel="Approve script" nextIcon={CircleCheck} onNext={handleApprove} />
     </>
   );

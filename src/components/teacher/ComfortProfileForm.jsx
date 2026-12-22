@@ -72,7 +72,13 @@ export default function ComfortProfileForm({ childName, draftProfile, onDraftCha
         <ComfortPreview comfortProfile={draftProfile} childName={childName} />
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-divider pt-5">
+      {/* While there are unsaved changes the save bar stays at the bottom of the window, so the
+          message and Save are in view next to the setting just changed (v2, finding F05). */}
+      <div
+        className={`mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-divider pt-5 ${
+          hasUnsavedChanges ? "sticky bottom-0 z-10 -mx-6 -mb-6 rounded-b-xl bg-surface px-6 pb-5 shadow-[0_-6px_12px_-8px_rgb(0_0_0/0.25)]" : ""
+        }`}
+      >
         {hasUnsavedChanges && (
           <p role="status" className="mr-auto font-semibold text-turn-ink">
             You have unsaved changes.

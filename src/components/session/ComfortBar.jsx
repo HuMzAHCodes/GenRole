@@ -1,6 +1,8 @@
 // The Comfort Bar (FR2, UR1, UR3): always visible at the bottom of every role-play screen.
 // Pause, Sound and Motion are one tap each; "I need a break" is the largest control.
 // Toggles use aria-pressed and always show their state in words, not only by colour (UR6).
+// The words are the Comfort Profile's own (Off / Low / Normal, Still / Gentle / Full), so the
+// teacher sees the same setting here as on the profile and the mode picker (v2, finding F04).
 import { CircleSlash, Hand, Pause, Volume2, VolumeX, Wind } from "lucide-react";
 
 function ComfortToggle({ label, stateText, Icon, isPressed, onClick }) {
@@ -22,7 +24,7 @@ function ComfortToggle({ label, stateText, Icon, isPressed, onClick }) {
   );
 }
 
-export default function ComfortBar({ isSoundOn, isMotionOn, onPause, onToggleSound, onToggleMotion, onBreak, nextAction }) {
+export default function ComfortBar({ isSoundOn, isMotionOn, soundLabel, motionLabel, onPause, onToggleSound, onToggleMotion, onBreak, nextAction }) {
   return (
     <section aria-label="Comfort Bar" className="sticky bottom-0 z-10 border-t border-divider bg-surface px-4 py-3">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3">
@@ -34,8 +36,8 @@ export default function ComfortBar({ isSoundOn, isMotionOn, onPause, onToggleSou
           <Pause aria-hidden="true" className="size-7" />
           <span className="text-sm">Pause</span>
         </button>
-        <ComfortToggle label="Sound" stateText={isSoundOn ? "On" : "Off"} Icon={isSoundOn ? Volume2 : VolumeX} isPressed={isSoundOn} onClick={onToggleSound} />
-        <ComfortToggle label="Motion" stateText={isMotionOn ? "On" : "Still"} Icon={isMotionOn ? Wind : CircleSlash} isPressed={isMotionOn} onClick={onToggleMotion} />
+        <ComfortToggle label="Sound" stateText={soundLabel} Icon={isSoundOn ? Volume2 : VolumeX} isPressed={isSoundOn} onClick={onToggleSound} />
+        <ComfortToggle label="Motion" stateText={motionLabel} Icon={isMotionOn ? Wind : CircleSlash} isPressed={isMotionOn} onClick={onToggleMotion} />
         <button
           type="button"
           onClick={onBreak}

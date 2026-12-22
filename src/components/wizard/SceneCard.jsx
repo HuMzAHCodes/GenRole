@@ -3,7 +3,7 @@
 import { ChevronDown, ChevronUp, Lightbulb } from "lucide-react";
 import ScriptLine from "./ScriptLine";
 
-export default function SceneCard({ scene, characters, isExpanded, onToggle, onLineChange }) {
+export default function SceneCard({ scene, characters, isExpanded, onToggle, onLineChange, onOpenEditChange }) {
   const panelId = `scene-panel-${scene.id}`;
   const ToggleIcon = isExpanded ? ChevronUp : ChevronDown;
 
@@ -34,6 +34,7 @@ export default function SceneCard({ scene, characters, isExpanded, onToggle, onL
                 onSaveEdit={(newText) => onLineChange(line.id, "edit", newText)}
                 onRegenerate={() => onLineChange(line.id, "regenerate")}
                 onUndo={() => onLineChange(line.id, "undo")}
+                onOpenEditChange={(openText) => onOpenEditChange(line.id, openText)}
               />
             ))}
           </ul>

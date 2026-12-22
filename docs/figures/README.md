@@ -35,6 +35,18 @@ Low-fidelity design artefacts for Milestone 2, Task 1. Every figure exists as an
 
 `GenRolePlus_Evaluation_Kit.xlsx`: heuristic evaluation and cognitive walkthrough sheets for Task 3. Built by `_source/evaluation_kit.py`; see `evaluation-kit/README.md`.
 
+## Prototype screenshots (`screens-v1/`)
+
+33 PNGs of v1 (commit `62b61c4`) at 1280 x 800, plus phone (D6) and tablet (D7) views, named after the wireframe or dialog they show (W01-W15, D1-D7). Taken by `_source/capture_report_screens.py` along tasks T1 to T3.
+
+## Proposed findings (`findings-v1/`)
+
+One screenshot per proposed finding (F01-F12) and `GenRolePlus_Findings_Review_v1.xlsx`, the sheet in which the reviewer accepts, re-rates or rejects each finding (D3.13). Both made by `_source/findings_v1.py` (run against v1 only).
+
+## v2 improvements (`improvements-v2/`)
+
+After pictures for improvements I1-I4 (fixes for F01, F03, F04, F05); the before pictures are the matching files in `findings-v1/`. Made by `_source/improvements_v2.py`.
+
 ## Figma file
 
 All wireframes and diagrams are in the Figma file "GenRole+ Wireframes":
