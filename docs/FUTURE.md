@@ -14,7 +14,7 @@
 2. **Ethics and consent.** The intended users include autistic children, who are minors and a vulnerable group. Involving them needs parental consent, school permission and ethics review (Milestone 1, Section 2.1). Teachers are less sensitive, but still need informed consent and careful handling of their data, and the group did not have a consent process ready.
 3. **Access.** The group has no existing contact with a special-education centre that could provide teachers at short notice.
 4. **Deployment.** Remote testing needs a public link. The group chose to deploy only once, at the end (D3.1), so there was no stable link to give outside testers during the evaluation.
-5. **Evidence rule.** The project rule is that no finding, quote or score is invented. A rushed session with one or two outsiders would give weak evidence; a careful expert evaluation by five members gives more trustworthy findings for the time available.
+5. **Evidence rule.** The project rule is that no finding, quote or score is invented. A rushed session with one or two outsiders would give weak evidence; a careful expert inspection, checked finding by finding by a group member (D3.13), gives more trustworthy findings for the time available.
 
 ## What this costs
 
@@ -28,7 +28,7 @@
 - Two established expert methods instead of one: heuristic evaluation (Nielsen) and cognitive walkthrough (Wharton et al., 1994).
 - Walkthroughs are done from the personas' point of view (Sana and Ahmed), which are built from the paper's data on 30 real educators.
 - Six extra rules (C1 to C6) cover the comfort and accessibility needs of autistic children that Nielsen's heuristics do not.
-- Each member works alone first, so the five evaluations are independent.
+- Every proposed finding was checked in the prototype by a group member (Muhammad Hamza Haider), who could accept, re-rate or reject it (D3.13).
 
 ## If outside users can be included later
 

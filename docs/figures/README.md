@@ -47,6 +47,14 @@ One screenshot per proposed finding (F01-F12) and `GenRolePlus_Findings_Review_v
 
 After pictures for improvements I1-I4 (fixes for F01, F03, F04, F05); the before pictures are the matching files in `findings-v1/`. Made by `_source/improvements_v2.py`.
 
+## Prototype screenshots, v2 (`screens-v2/`)
+
+The same 33 screens as `screens-v1/`, taken from v2 (`main`) for the Milestone 2 report. Made by `_source/capture_report_screens.py` against a local v2 build.
+
+## Annotated screens (`annotated-v2/`)
+
+A1 (Create step 1), A2 (Comfort Profile) and A3 (role play) with numbered red outlines; the numbers match the tables in report Section 5. Made by `_source/annotate_v2.py` against a local v2 build.
+
 ## Figma file
 
 All wireframes and diagrams are in the Figma file "GenRole+ Wireframes":
