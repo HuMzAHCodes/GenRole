@@ -1,6 +1,7 @@
 // Frame for every teacher screen (dashboard layout, D3.8): skip link, side navigation on laptops
 // or top navigation on phones and tablets, then the page content. There is no footer (D3.12):
-// "Reset demo data" sits in the navigation.
+// "Reset demo data" sits in the navigation and reports the reset with the shared toast, not a
+// browser pop-up (D4.1).
 import { Outlet } from "react-router-dom";
 import SideNavigation from "./SideNavigation";
 import TopNavigation from "./TopNavigation";
@@ -12,13 +13,8 @@ export default function TeacherLayout() {
   const { showToast } = useToast();
 
   function handleResetDemoData() {
-    const confirmed = window.confirm(
-      "Reset all demo data? Comfort Profiles, role plays and reports return to the starting example. (Demo data is stored only in this browser.)",
-    );
-    if (confirmed) {
-      actions.resetDemoData();
-      showToast("Demo data reset");
-    }
+    actions.resetDemoData();
+    showToast("Demo data reset to the starting example (stored only in this browser)");
   }
 
   return (

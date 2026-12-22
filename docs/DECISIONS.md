@@ -369,4 +369,8 @@ Organised by phase. Each decision lists the options considered (always including
 
 ## Phase 4 · Report and presentation
 
-(Add decisions here.)
+### D4.1 No browser pop-ups: "Reset demo data" uses the toast
+- **Chosen (by the user, 23 Dec 2026, on `main` only):** the app shows no browser alert, confirm or prompt. The only one was the `window.confirm` before "Reset demo data" (D3.12). It was removed: the reset happens on the click and the shared toast says "Demo data reset to the starting example (stored only in this browser)". No new component; `showToast` is reused. `v1` keeps the confirmation, so the evaluation kit's "press OK" still matches the version it was written for.
+- **Why:** browser pop-ups do not follow the app's look or wording, and the user asked for the existing toast to be used everywhere.
+- **Trade-off:** the confirmation step is gone, so a stray click resets the demo data at once, with no undo. The data is only demo data in this browser, and the button sits apart from the main sections at the bottom of the navigation. Not chosen for now: an Undo button in the toast (the toast would need a button and a longer visible time).
+- **Checked:** see `PROGRESS_LOG.md` (23 Dec 2026).
