@@ -235,7 +235,7 @@ INSTRUCTION_SECTIONS = [
         "1. Get v1 running on your laptop (needs Node.js 20 or newer): git clone https://github.com/HuMzAHCodes/GenRole.git, then cd GenRole, then git checkout v1, then npm install, then npm run dev. Open the address it prints (usually http://localhost:5173) in Chrome or Edge.",
         "2. If the v1 branch does not exist yet, stay on main. Either way, run git log -1 --oneline and write the result in cell C6.",
         "3. Use the browser full screen on a normal laptop (at least 1280 px wide), zoom 100%.",
-        "4. Scroll to the bottom of any teacher page, click 'Reset demo data' and press OK. This puts all children, role plays and reports back to the starting example.",
+        "4. Click 'Reset demo data' at the bottom of the navigation on the left (on a phone: in the top bar) and press OK. This puts all children, role plays and reports back to the starting example.",
         "5. Fill in cells C3 to C6 above.",
         "6. Have a screenshot tool ready (Windows: Win + Shift + S). Save a screenshot of each problem in a folder named after your code (for example E3_screens). Name files after the row, for example E3-H05.png or E3-T2-S10.png.",
     ]),

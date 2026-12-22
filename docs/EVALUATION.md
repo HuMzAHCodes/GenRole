@@ -1,20 +1,21 @@
 # Usability evaluation (Task 3)
 
-## Method (decided, see DECISIONS.md D0.12)
+## Method (decided 21 Dec 2026, see DECISIONS.md D3.13; replaces the five-member plan of D0.12)
 
-Expert-based evaluation by the 5 group members, each working alone on the deployed v1, then merged.
+AI-assisted expert inspection of v1, with every finding checked by a group member:
+- **Inspection:** Claude (Anthropic), an AI assistant, works through the evaluation kit on v1: every screen against the 16 rules, and the T1 to T3 walkthroughs. For each problem it records the screen, the rule or walkthrough question, a proposed severity (0 to 4) and a screenshot.
+- **Review:** Muhammad Hamza Haider opens every proposed finding in the prototype and marks it accepted, severity changed, or rejected. Both the proposed and the final decision are kept in the findings list.
+- **Reporting:** only accepted findings go into the Findings table and the report. The report says how many were proposed, accepted, changed and rejected, and discloses the AI assistance once, in a "Use of AI tools" paragraph at the end (wording in the private `REPORT_OUTLINE.md`). The evaluation section names the method as "AI-assisted heuristic evaluation and cognitive walkthrough, with every finding checked by a group member" and never describes the inspection as done by human expert evaluators.
 
-1. **Heuristic evaluation** (Nielsen, 1994): each evaluator walks through every screen and records problems against Nielsen's 10 heuristics plus our accessibility and autism rules (WCAG 1.4.2, 2.2.2, 1.4.3, 2.5.5; UK Home Office autism guidance). Severity 0-4 (Nielsen's scale).
-2. **Cognitive walkthrough** (Wharton, Rieman, Lewis & Polson, 1994) of tasks T1, T2 and T3. At each step the evaluator answers the four standard questions:
+1. **Heuristic evaluation** (Nielsen, 1994): every screen is checked against Nielsen's 10 heuristics plus our accessibility and autism rules (WCAG 1.4.2, 2.2.2, 1.4.3, 2.5.5; UK Home Office autism guidance). Severity 0-4 (Nielsen's scale).
+2. **Cognitive walkthrough** (Wharton, Rieman, Lewis & Polson, 1994) of tasks T1, T2 and T3. At each step the four standard questions are answered:
    1. Will the user try to achieve the right effect?
    2. Will the user notice that the correct action is available?
    3. Will the user associate the correct action with the effect they want?
    4. If the correct action is performed, will the user see that progress is being made?
-   The evaluator takes the persona's point of view (Sana for teacher steps; Sana and Ahmed for child-facing steps).
+   The inspection takes the persona's point of view (Sana for teacher steps; Sana and Ahmed for child-facing steps).
 
-Evaluators are recorded as E1-E5 in public docs. The name mapping is in `private/CONTRIBUTIONS.md`.
-
-**Rule:** every finding must come from a member's filled sheet. Nothing is invented or estimated.
+**Rule:** every finding must be something that can be seen in v1 and must be checked by the reviewer. Nothing is invented or estimated, and no finding is reported without the reviewer's decision.
 
 ## Limitation (must appear in the report)
 
@@ -26,25 +27,18 @@ Ready (21 Dec 2026): `docs/figures/evaluation-kit/GenRolePlus_Evaluation_Kit.xls
 
 ### Procedure
 
-1. Each member runs v1 locally (`git checkout v1`, `npm install`, `npm run dev`) and resets the demo data.
+1. Run v1 (the frozen `v1` branch) and reset the demo data.
 2. Part A: cognitive walkthroughs CW_T1, CW_T2, CW_T3, in order, without resetting in between.
-3. Part B: reset the demo data again, then heuristic evaluation of every screen on the Screens tab (two passes), one problem per row in Heuristic_Log.
-4. Members work alone and do not discuss findings until all five files are in.
-5. Each member sends `E#_GenRolePlus_Evaluation.xlsx` and their screenshots to the evaluation coordinator.
-
-### Merging
-
-1. Copy every row from the five Heuristic_Log tabs and every walkthrough step marked "Yes" into one list.
-2. Group rows that describe the same problem; keep the clearest wording and the screenshot.
-3. For each merged problem record which evaluators found it (E1-E5) and the mean of their severity ratings.
-4. Fill in the Findings table below, sorted by mean severity, then by number of evaluators.
+3. Part B: reset the demo data again, then heuristic evaluation of every screen on the Screens tab, one problem per row, with a screenshot.
+4. Merge duplicates (the same problem found in a walkthrough and in the heuristic pass becomes one finding).
+5. The reviewer checks each finding in the prototype and records the decision.
 
 ## Findings
 
-(To be filled after the sheets come back.)
+(To be filled after the inspection and the review.)
 
-| ID | Problem | Screen | Heuristic / walkthrough question | Found by (E1-E5) | Mean severity | Fix in v2? |
-|---|---|---|---|---|---|---|
+| ID | Problem | Screen | Heuristic / walkthrough question | Proposed severity | Reviewer decision | Final severity | Fix in v2? |
+|---|---|---|---|---|---|---|---|
 
 ## Improvements in v2
 

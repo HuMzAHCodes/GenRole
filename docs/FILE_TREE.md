@@ -53,7 +53,7 @@ genrole-plus/
 │   │   ├── common/            Button, Card, Chip, InitialsAvatar, LogoMark, ModalDialog, PageHeader,
 │   │   │                      SearchInput, SegmentedControl (radio group), SelectMenu (themed drop-down),
 │   │   │                      TextField, Toast
-│   │   ├── layout/            TeacherLayout (skip link, nav, footer with reset), SideNavigation (laptops),
+│   │   ├── layout/            TeacherLayout (skip link, nav, reset confirmation), SideNavigation (laptops),
 │   │   │                      TopNavigation (phones and tablets), navigationSections (shared section list)
 │   │   ├── teacher/           StudentCard, AddStudentDialog, StudentProfileSummary,
 │   │   │                      ComfortProfileForm, ComfortPreview

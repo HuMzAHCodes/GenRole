@@ -25,7 +25,9 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [x] "Before vs After" comparison page (paper screenshots vs new screens) (chunk D)
 - [x] Accessibility pass: contrast, target sizes, labels, focus states, reduced motion (chunk D, `ACCESSIBILITY.md`)
 - [x] Ahmed's demo sound set to Low so scenario 2 plays in full (D3.6; part of v1)
-- [ ] Freeze v1 as the `v1` branch before any v2 change (deployment moved to the end, see `DECISIONS.md` D3.1)
+- [x] UI refresh before evaluation: theme, side navigation, simpler skill step, themed drop-down, new After pictures (D3.7-D3.11)
+- [x] Last UI change: teacher footer removed, "Reset demo data" moved into the navigation, kit wording updated (D3.12)
+- [~] Freeze v1 as the `v1` branch before any v2 change (`v1` = `711ebd1`; move it once more after the footer change, see `DECISIONS.md` D3.1)
 
 ## Phase 3: Expert usability evaluation and v2 (Task 3)
 - [x] Evaluation kit: heuristic evaluation sheet + cognitive walkthrough sheet for T1-T3 (`docs/figures/evaluation-kit/`)
@@ -39,5 +41,5 @@ Deadline: Monday 21 December 2026. Status markers: `[ ]` not started, `[~]` in p
 - [ ] Report in the Milestone 1 template (cover, Times New Roman, page border), all 9 checklist items in `M2_BRIEF.md`
 - [ ] Humanizer pass over the report text
 - [ ] Save .docx and .pdf to the CEA folder
-- [ ] Deploy v2 (`main`) and v1 (`v1` branch) to Vercel; add the links to the README and the report
+- [~] Deploy v2 (`main`) and v1 (`v1` branch) to Vercel; add the links to the README and the report (`main` is connected to Vercel as `gen-role.vercel.app`; on 21 Dec the live link still served an older build after `711ebd1` was built, see D3.1)
 - [ ] Optional demo slides; freeze a stable deployment before the demo
